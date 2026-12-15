@@ -208,4 +208,17 @@ body {
     }
 }
 
-/* jingle bell */
+/* fade transition */
+#fade-screen {
+    position: fixed;
+    inset: 0;
+    background: black;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 100;
+    transition: opacity 0.8s ease;
+}
+
+#fade-screen.active {
+    opacity: 1;
+}

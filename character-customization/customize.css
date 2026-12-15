@@ -1,0 +1,56 @@
+html,
+body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+#title-background {
+    position: absolute;
+    left: 0;
+    top: 0;
+
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    z-index: 0;
+}
+
+#character-customization {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+}
+
+/* this is to frame the character */
+#character {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 64px;
+    height: 64px;
+
+    overflow: hidden;
+
+    z-index: 5;
+}
+
+.character-sprite {
+    position: absolute;
+
+    width: auto;
+    height: auto;
+
+    left: 0;
+    top: 0;
+
+    image-rendering: pixelated;
+}

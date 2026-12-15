@@ -1,15 +1,31 @@
+const sledMusic = new Audio("../assets/music/sled.mp3");
+
+sledMusic.volume = 0.4;
+sledMusic.loop = true;
+
 // const = variabables dont plan to assign
 // let = varibale for value changing during js/gameplay
 const sled = document.querySelector("#sled");
-
 const obstacleLayer = document.querySelector("#sledding-obstacle-layer");
+const scoreNumber = document.querySelector("#score-number");
 
 //keeps track of candy cane
 let sleddingObstacles = [];
 
-//controls how often they appear
+// now im adding bells yay ...im surprised how far ive learned
+let jingleBells = [];
+let sledScore = 0;
+let bellsSpawned = 0;
+const totalBells = 40;
+
+
+//controls how often they appear for candy
 let obstacleSpawnTimer = 0;
-let obstacleSpawnDelay = 40;
+let obstacleSpawnDelay = 100;
+
+// controls how often they appear for bells
+let bellSpawnTimer = 0;
+let bellSpawnDelay = 190;
 
 // horiztonal lanes
 const candyCaneLanes = [20, 38, 62, 85];
@@ -18,6 +34,7 @@ let nearSled = false;
 let isRidingSled = false;
 let sledStartTop = sled.offsetTop;
 let isSledMoving = false;
+let sledEndingStarted = false;
 
 //level1//
 const sledPlayer = document.querySelector("#sled-player");
@@ -30,9 +47,9 @@ const sledMap = document.querySelector("#sled-map");
 let sledGameStarted = false;
 //this precents gameplay continue after ending
 let sledGameEnded = false;
-const sledGameDuration = 7500;
+const sledGameDuration = 75000;
 
-
+// spawn for stuff down the sled
 function spawnCandyCane () {
     // only spawn when lvl 1 active
     if (!sledGameStarted || sledGameEnded) return;
@@ -75,13 +92,122 @@ function spawnCandyCane () {
         startX: lane,
         side: lane < 50 ? "left" : "right",
         position: 40,
-        speed: 0.4,
+        speed: 0.25,
         hasPassedPlayer: false
     });
 
     // reset timer for next candy
     obstacleSpawnTimer = 0;
 }
+
+// gort use this for logs oki
+function spawnJingleBell() {
+    // can spawn only during the sled game
+    if (!sledGameStarted || sledGameEnded) return;
+
+    // stop once 15 bells have spawned
+    if (bellsSpawned >= totalBells) return;
+    
+    // count frames until next bell
+    bellSpawnTimer++;
+
+    // not time yet
+    if(bellSpawnTimer < bellSpawnDelay) return;
+
+    // bell creation
+    const bell = document.createElement("img");
+    bell.src ="../assets/jinglebell.png";
+    bell.classList.add("jingle-bell");
+
+    // creating lanes
+    const lane = candyCaneLanes [
+        Math.floor(Math.random() * candyCaneLanes.length)   
+    ];
+
+    obstacleLayer.appendChild(bell);
+
+    jingleBells.push({
+        element: bell,
+        startX: lane,
+        side: lane < 50? "left" : "right",
+        position: 40,
+        speed: 0.25
+    });
+
+    bellsSpawned++;
+
+    // restart timer for next bell
+    bellSpawnTimer = 0;
+}
+
+function updateJingleBells(){
+    for (let i = jingleBells.length - 1; i >= 0; i --) {
+        const bell = jingleBells[i];
+
+        // move down mountain
+        bell.position += bell.speed;
+
+        //remove once passs screen
+        if (bell.position > 100) {
+            bell.element.remove();
+            jingleBells.splice(i, 1);
+            continue;
+        }
+
+        // how close it is to player
+        const progress = Math.min(
+            (bell.position - 40) / 75,
+            1
+        );
+
+        const y = bell.position;
+
+        // start from bells lane
+        let x = bell.startX;
+
+        // follow same curve as image
+        if (bell.side === "left") {
+            x += Math.sin(progress * Math.PI) * 5;
+        } else {
+            x -= Math.sin(progress * Math.PI) * 5;
+        }
+
+        // bell growth til end
+        const size = 10 + progress * 100;
+
+        // movment and resize
+        bell.element.style.left = x + "%";
+        bell.element.style.top = y + "%";
+        bell.element.style.width = size + "px";
+
+        // bell + hitbox player
+        const bellRect = bell.element.getBoundingClientRect();
+        const playerRect = sledPlayer.getBoundingClientRect();
+
+        const collected = 
+        bellRect.left < playerRect.right &&
+        bellRect.right > playerRect.left &&
+        bellRect.top < playerRect.bottom &&
+        bellRect.bottom > playerRect.top;
+
+        if(collected){
+            //adds x points i want
+            sledScore += 100;
+
+            scoreNumber.textContent = sledScore;
+
+            console.log("Score:", sledScore);
+
+            // remove bell collected
+            bell.element.remove();
+            jingleBells.splice(i, 1);
+
+            continue;
+            
+        }
+    }
+}
+// omgee this is the main stuff for obstracle re look at this spar time
 
 function updateSledding() {
     for (let i = sleddingObstacles.length - 1; i >= 0; i--) {
@@ -151,6 +277,12 @@ function updateSledding() {
             if (hitsHorizontally) {
                 obstacle.hit = true;
                 obstacle.element.classList.add("hit");
+
+                // lose points
+                sledScore -=50;
+                scoreNumber.textContent = sledScore;
+
+                console.log ("Score:". sledScore);
             }
         }
     }
@@ -184,6 +316,11 @@ function startSledLevel () {
     sledLevel.style.display = "block";
 
     sledGameStarted = true;
+
+
+    // start level 1 music
+    sledMusic.currentTime = 0;
+    sledMusic.play();
 
     setTimeout(function() {
         endSledGame();
@@ -229,6 +366,8 @@ function moveSledPlayer() {
     if (sledGameStarted && !sledGameEnded) {
         //has tp spawn inside the move function 
         spawnCandyCane();
+        spawnJingleBell();
+        updateJingleBells();
         updateSledding();
 
         const targetSpeed = steeringDirection * maxPlayerSpeed;
@@ -595,30 +734,53 @@ function moveSled() {
     requestAnimationFrame(moveSled);
 }
 
+function fadeOutSledMusic() {
+
+    const musicFade = setInterval(function() {
+
+        sledMusic.volume -= 0.05;
+
+        if (sledMusic.volume <= 0.004) {
+
+            clearInterval(musicFade);
+
+            sledMusic.pause();
+            sledMusic.currentTime = 0;
+
+            // reset volume for next time
+            sledMusic.volume = 0.4;
+        }
+
+    }, 100);
+}
 
 function endSledGame () {
-     sledGameEnded = true;
+     
+    if (sledEndingStarted) return;
 
-     // stop player steering
-     steeringDirection = 0;
-     playerSpeed = 0;
+    sledEndingStarted = true;;
+    sledGameEnded = true;
 
-     // end at normal size
-     sledEndscale = 1;
+    fadeOutSledMusic();
 
-     moveSledToCenter();
+    // stop level 1 music
+    fadeOutSledMusic();
+
+    // steering stops
+    steeringDirection = 0;
+    playerSpeed = 0;
+
+    // reset animatoin
+    sledEndscale = 1;
+
+    moveSledToCenter();
 }
 
 // aniamtion
 
 function moveSledToCenter () {
     // move toward center
-    if (playerPosition < 50) {
-        playerPosition += 2;
-    }
-    else if (playerPosition > 50) {
-        playerPosition -= 2;
-    }
+    playerPosition += (50 - playerPosition) * 0.08;
 
     sledPlayer.style.left = playerPosition + "%";
 
@@ -713,3 +875,6 @@ function goToHome() {
 
     }, 800);
 }
+
+// for gort if u want to test immeadaltiy 
+startSledLevel ();

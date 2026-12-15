@@ -1,3 +1,12 @@
+html,
+body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+
 .tree {
     position: absolute;
     width: 56px;
@@ -27,6 +36,10 @@
     top: 750px;
 }
 
+#snow-layer {
+    z-index: 0;
+}
+
 
 #sled {
     position: absolute;
@@ -48,6 +61,24 @@ o:h | hides anything that moves beyong thescreen edges
 display: none | keeps the sled level hidden until start 
 */
 
+
+#sled-score {
+    font-family: "Silkscreen", sans-serif;
+    font-size: clamp(40px, 4vw, 68px);
+    
+    position: absolute;
+
+    top: 5%;
+    left: 5%;
+
+    font-family: "Silkscreen", sans-serif;
+    font-size: 32px;
+
+    color: white;
+    text-shadow: 3px 3px 0 black;
+
+    z-index: 10;
+}
 
 /* the sled level is the ENTIRE box
 within the box:
@@ -142,3 +173,20 @@ sled charafcter | player itself */
 .candy-obstacle.hit{
      filter: brightness(0) saturate(100%) invert(18%) sepia(99%) saturate(7480%) hue-rotate(0deg) brightness(100%) contrast(115%);
 }
+
+/* jingle */
+.jingle-bell {
+    position: absolute;
+    width: 40px;
+    height: auto;
+
+    transform: translateX(-50%);
+    image-rendering: pixelated;
+    z-index: 2;
+}
+
+.jingle-bell.hit {
+        filter:brightness(100%);
+}
+
+

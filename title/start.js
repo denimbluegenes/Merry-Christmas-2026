@@ -1,0 +1,47 @@
+const backgroundMusic = new Audio (
+    "../assets/music/ornamentsbyearthtone.mp3"
+);
+
+backgroundMusic.loop = true;
+backgroundMusic.volume = 0.4;
+
+function startTitleMusic() {
+    backgroundMusic.play();
+}
+
+startTitleMusic();
+
+const bellButton = document.querySelector("#bell-button");
+const titleBell = document.querySelector("#title-bell");
+const bellSound = new Audio("../assets/sounds/jingle-bell.mp3");
+
+bellButton.addEventListener("click", function() {
+    titleBell.src ="../assets/bell.gif";
+
+    // start bell sound
+    bellSound.volume = 1;
+    bellSound.currentTime = 0;
+    bellSound.play();
+    
+    //fade out time and loop time
+     setTimeout(function() {
+        const fadeSound = setInterval(function(){
+            bellSound.volume -= 0.1;
+
+            if(bellSound.volume <= 0.1) {
+                clearInterval(fadeSound);
+
+                bellSound.pause();
+                bellSound.currentTime = 0;
+                bellSound.volume = 1;
+            }
+        }, 30);
+     }, 700);
+     
+     // stop bell
+    setTimeout(function() {
+        titleBell.src = "../assets/bell-still.png";
+    }, 1000);
+});
+
+

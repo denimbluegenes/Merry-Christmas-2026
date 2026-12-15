@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Christmas Sled Game</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap"
+    rel="stylesheet">
+
+    <link rel="stylesheet" href="../shared/snow.css">
     <link rel="stylesheet" href="../shared/shared.css">
     <link rel="stylesheet" href="sled.css">
 </head>
@@ -43,6 +49,20 @@
             <!--holds the player and sled together for actual level-->
             <div id ="sled-level">
 
+                
+                <div id="sled-score">
+                    SCORE: <span id ="score-number">0</span>
+                </div>
+
+
+                 <img
+                 id="title-background"
+                src="../assets/title-background.png"
+                alt="Snow background"
+                >
+                  
+                <div id="snow-layer"></div>
+
                 <img
                 id ="sled-map"
                 src="../assets/level1.png"
@@ -69,7 +89,7 @@
         </div>  
     </div>
 
-
+    <script src="../shared/snow.js"></script>
     <script src="../shared/shared.js"></script>
     <script src="sled.js"></script>
 </body>

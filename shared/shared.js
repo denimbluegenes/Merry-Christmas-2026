@@ -53,3 +53,4 @@ function updateCamera() {
     gameWorld.style.transform =
         `translate(${cameraLeft}px, ${cameraTop}px) scale(${zoom})`;
 }
+

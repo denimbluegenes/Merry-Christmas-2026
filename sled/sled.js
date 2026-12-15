@@ -320,7 +320,7 @@ function startSledLevel () {
 
     // start level 1 music
     sledMusic.currentTime = 0;
-    sledMusic.play();
+    playMusic(sledMusic);
 
     setTimeout(function() {
         endSledGame();

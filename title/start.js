@@ -1,4 +1,4 @@
-const backgroundMusic = new Audio (
+const backgroundMusic = new Audio(
     "../assets/music/ornamentsbyearthtone.mp3"
 );
 
@@ -6,7 +6,7 @@ backgroundMusic.loop = true;
 backgroundMusic.volume = 0.4;
 
 function startTitleMusic() {
-    backgroundMusic.play();
+    playMusic(backgroundMusic);
 }
 
 startTitleMusic();

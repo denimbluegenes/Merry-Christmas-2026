@@ -1,0 +1,117 @@
+#title-background {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    object-fit: cover;
+    image-rendering: pixelated;
+    z-index: 0;
+}
+
+#title-background,
+#title-trees,
+#title-game,
+#title-credit {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    left: 0;
+    top: 0;
+
+    object-fit: cover;
+    image-rendering: pixelated;
+}
+
+#title-game,#title-credit {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    object-fit: contain;
+    z-index: 2;
+    image-rendering: pixelated;
+}
+
+#title-menu {
+    position: absolute;
+    left: 15%;
+    top: 60%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1vh;
+    z-index: 4;
+}
+
+.menu-button {
+    font-family: "Silkscreen", sans-serif;
+    font-size: clamp(40px, 4vw, 68px);
+
+    color: rgba(142, 48, 48, 0.9);
+    text-shadow: 3px 3px 0 rgb(48, 45, 45);
+
+    background: transparent;
+    border: none;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 5px 20px;
+}
+
+.menu-star {
+    width: 64px;
+    height: 64px;
+
+    display: block;
+    flex-shrink: 0;
+    
+    opacity: 0;
+
+    image-rendering: pixelated;
+}
+
+.menu-button:hover .menu-star {
+    filter: drop-shadow(3px 4px 2px black);
+
+    animation: star-bounce 0.5s steps(2) infinite;
+}
+
+.menu-button:active {
+    transform: translateY(3px);
+    text-shadow: 1px 1px 0 rgb(48, 45, 45);
+}
+
+.menu-button:active .menu-star {
+    animation: none;
+    opacity: 1;
+    transform: translateY(3px);
+}
+
+.menu-button:active {
+    color: rgb(228, 174, 76);
+}
+
+#title-trees {
+    z-index: 3;
+
+}
+
+@keyframes star-bounce {
+    0%, 100%{
+        transform: translateY(0);
+        opacity: 0.4;
+    }
+
+    50%{
+        transform: translateY(-8px);
+        opacity: 1;
+    }
+}

@@ -1,0 +1,144 @@
+.tree {
+    position: absolute;
+    width: 56px;
+    height: 95px;
+    left: 300px;
+    top: 200px;
+    image-rendering: pixelated;
+}
+
+.tree-left-top {
+    left: 45px;
+    top: 150px;
+}
+
+.tree-left-bottom {
+    left: 45px;
+    top: 740px;
+}
+
+.tree-right-top {
+    left: 1819px;
+    top: 150px;
+}
+
+.tree-right-bottom {
+    left: 1819px;
+    top: 750px;
+}
+
+
+#sled {
+    position: absolute;
+    width: 50px;
+    height: auto;
+    left: 500px;
+    top: 200px;
+    image-rendering: pixelated;
+    z-index: 1;
+    filter: drop-shadow(3px 4px 2px black);
+}
+
+/*sled level starting
+p:a | positions screen independt inside game container
+w | make it wide as game container
+h| same but tall
+top and left | place at top left corner 
+o:h | hides anything that moves beyong thescreen edges
+display: none | keeps the sled level hidden until start 
+*/
+
+
+/* the sled level is the ENTIRE box
+within the box:
+sled-map | image
+sled-player | sled + sprite
+sled-sprite | sled
+sled c frame| specific frame
+sled charafcter | player itself */
+
+#sled-level {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    display: none;
+}
+
+#sled-map {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    /*keeps maps porportion while filling screen */
+    object-fit: cover;
+}
+
+#sled-player {
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    left: 50%;
+    /* moves entire slsed and characger */
+    bottom: 5%;
+    /*shift box by half its own width*/
+    transform: translateX(-50%);
+    z-index: 2;
+}
+
+#sled-sprite {
+    position: absolute;
+    width: 100%;
+    height: auto;
+    bottom: 0;
+    left: 0;
+    image-rendering: pixelated;
+}
+
+/*left moves left edge, top moves top edge, */
+#sled-character-frame {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    left: 10px;
+    top: 1px;
+    overflow: hidden;
+    zoom: 2;
+}
+
+/* bcs of backgrond positoin, its not exactly a background will have to add the left and top so we can adjust character placement*/
+#sled-character {
+    position: absolute;
+    width: 263px;
+    height: 256px;
+    left: 0;
+    /*mved sprite sheet */
+    top: -192px;
+    image-rendering: pixelated;
+    background-position: 0 0;
+}
+
+#sledding-obstacle-layer {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+
+}
+
+.candy-obstacle {
+    position: absolute;
+    height: auto;
+    image-rendering: pixelated;
+    z-index: 1;
+    transform: translateX(-50%);
+}
+
+.candy-obstacle.hit{
+     filter: brightness(0) saturate(100%) invert(18%) sepia(99%) saturate(7480%) hue-rotate(0deg) brightness(100%) contrast(115%);
+}

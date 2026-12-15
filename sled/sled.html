@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas Sled Game</title>
+
+    <link rel="stylesheet" href="../shared/shared.css">
+    <link rel="stylesheet" href="sled.css">
+</head>
+<body>
+
+    <div id="game-container">
+         <div id ="fade-screen"></div>
+            <div id="game-world">
+
+                <img
+                id="map-background"
+                src="../assets/map.png"
+                alt="Snow village map"
+                >
+
+                <img
+                class="tree"
+                src="../assets/tree.png"
+                alt="Tree"
+                >
+
+                <div id="character">
+                    <img
+                    class="character-sprite"
+                    src="../assets/character.png"
+                    alt="Player character"
+                    >
+                </div>
+
+                <img id="sled"
+                src="../assets/sled.png"
+                alt="Player sled"
+                >
+            </div>
+
+            <!--holds the player and sled together for actual level-->
+            <div id ="sled-level">
+
+                <img
+                id ="sled-map"
+                src="../assets/level1.png"
+                alt="Sled level"
+                >
+                <!--candy cane-->
+                <div id="sledding-obstacle-layer"></div>
+
+
+                <div id="sled-player">
+                    <img
+                    src="../assets/sled.png"
+                    id="sled-sprite"
+                    alt="Sled"
+                >
+            <div id="sled-character-frame">
+                <img
+                    src="../assets/character.png"
+                    id="sled-character"
+                    alt="Player"
+                >
+                </div>
+            </div>
+        </div>  
+    </div>
+
+
+    <script src="../shared/shared.js"></script>
+    <script src="sled.js"></script>
+</body>
+</html>
+
+<!--
+things ive learned:
+- dive container containers what you want to put in basically ingred.
+css, put in for customixation
+
+const is a locked assignment, no plan to change. ex. const character, its  done and good
+let player can update and let the player move (but u need to add eventlistener if u want it to move based of key)
+const = html element is the same
+let = changes as player or something is true or false or steering-->

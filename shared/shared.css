@@ -1,0 +1,72 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    overflow: hidden;
+}
+
+#game-container {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+#game-world {
+    position: absolute;
+    width: 1920px;
+    height: 1080px;
+    left: 0;
+    top: 0;
+    transform-origin: top left;
+    display: block;
+}
+
+#map-background {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+}
+
+#character {
+    position: absolute;
+    width: 64px;
+    height: 64px;
+    overflow: hidden;
+}
+
+.character-sprite {
+    position: absolute;
+    width: 256px;
+    height: 256px;
+    left: 0;
+    top: 0;
+    image-rendering: pixelated;
+}
+
+#fade-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 999;
+    transition: opacity 0.8s ease-in-out;
+}
+
+#fade-screen.active {
+    opacity: 1;
+}

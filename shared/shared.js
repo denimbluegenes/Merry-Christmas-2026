@@ -4,11 +4,14 @@ const characterSprite = document.querySelector(".character-sprite");
 const gameContainer = document.querySelector("#game-container");
 const gameWorld = document.querySelector("#game-world");
 
+const cameraTarget = character; //The camera target will look for the regular "character" or the "running character"
+
 // --- MOVEMENT
 
-let currentFrame = 0;
-let currentDirection = 0;
-let isMoving = false;
+let currentFrame = 0; //Initial frame
+let currentDirection = 0; //Initial direction
+let isMoving = false; //In motion
+let zoomAmount = 2; //Zoom magnify amount
 
 const keys = {
     w: false,
@@ -32,13 +35,15 @@ function updateCamera() {
     const zoom = Math.max(
         cameraWidth / 1920,
         cameraHeight / 1080
-    ) * 2;
+    ) * zoomAmount;
 
     let cameraLeft =
-        cameraWidth / 2 - (character.offsetLeft + 32) * zoom;
+        cameraWidth / 2 -
+        (cameraTarget.offsetLeft + cameraTarget.offsetWidth / 2) * zoom;
 
     let cameraTop =
-        cameraHeight / 2 - (character.offsetTop + 32) * zoom;
+        cameraHeight / 2 -
+        (cameraTarget.offsetTop + cameraTarget.offsetHeight / 2) * zoom;
 
     cameraLeft = Math.min(
         0,

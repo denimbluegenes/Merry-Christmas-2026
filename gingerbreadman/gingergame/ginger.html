@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snowman chase game</title>
+
+    <link rel="stylesheet" href="../../shared/shared.css">
+    <link rel="stylesheet" href="ginger.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div id="game-container">
+
+        <!--Fade container-->
+        <div id="fade-screen"></div>
+        
+        <!--Container for score-->
+        <div id="ginger-score">
+            SCORE: <span id ="score-number">0</span>
+        </div>
+
+        <div id="game-world">
+            <!-- Forest -->
+            <div id="forest-top"></div> <!--Top portion of the forest-->
+            <div id="forest-bottom"></div> <!--Top portion of the forest-->
+
+            <!--Background-->
+            <div id="map-background"></div>
+
+            <!-- Character -->
+            <div id="character">
+                <img class="character-sprite" src="../../assets/character.png" alt="Player character">
+            </div>
+
+            <!-- Chubman AI character -->
+            <div id="chubman">
+                <img class="chubman-sprite" src="../../assets/chubman.png" alt="Chubman">
+            </div>
+
+        </div>
+
+    </div>
+
+    <!--Adds directory for shared.js and ginger.js-->
+    <script src="../../shared/shared.js"></script>
+    <script src="ginger.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,184 @@
+#map-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 1920px;
+    height: 1080px;
+
+    background-image: url("../../assets/level2.png");
+    background-size: 1920px 1080px;
+    background-repeat: repeat-x;
+    background-position: 0 0;
+
+    image-rendering: auto;
+
+    animation: loopBackground 10s linear infinite; /*10s is how long it takes to loop one animation*/
+
+    z-index: 0;
+}
+
+.log {
+    position: absolute;
+
+    z-index: 2;
+}
+
+/* Shared forest properties */
+#forest-top,
+#forest-bottom {
+    position: absolute;
+    left: 0;
+    width: 100%;
+
+    background-color: transparent;
+
+    overflow: hidden;
+
+    z-index: 1;
+}
+
+/* Forest above the snow path */
+#forest-top {
+    top: 0;
+    height: 510px;
+}
+
+/* Forest below the snow path */
+#forest-bottom {
+    top: 625px;
+    bottom: 0;
+}
+
+#forest-top::before,
+#forest-top::after,
+#forest-bottom::before,
+#forest-bottom::after {
+    content: "";
+    position: absolute;
+    left: 0;
+
+    width: 100%;
+    height: 95px;
+
+    background-image: url("../../assets/tree.png");
+    background-size: 56px 95px;
+    background-repeat: repeat-x;
+
+    image-rendering: pixelated;
+}
+
+/* First row */
+#forest-top::before {
+    bottom: 0;
+    z-index: 2;
+
+    animation: loopForest 10.5s linear infinite;
+}
+
+#forest-bottom::before {
+    top: 0;
+    z-index: 1;
+
+    animation: loopForest 10.5s linear infinite;
+}
+
+/* Staggered second row */
+#forest-top::after {
+    bottom: 75px; /*Lower number to make gap between trees closer*/
+    z-index: 1;
+
+    animation: loopForestStaggered 10.5s linear infinite;
+}
+
+#forest-bottom::after {
+    top: 75px; /*Lower number to make gap between trees closer*/
+    z-index: 2;
+
+    animation: loopForestStaggered 10.5s linear infinite;
+}
+
+#game-container {
+    background-color: #E0EFEE;
+}
+
+.log-image {
+    display: block;
+    width: 64px;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+#character {
+    z-index: 2;
+}
+
+#chubman {
+    position: absolute;
+
+    width: 64px;
+    height: 64px;
+
+    overflow: hidden;
+
+    z-index: 2;
+}
+
+.chubman-sprite {
+    position: absolute;
+
+    width: 256px;
+    height: 256px;
+
+    left: 0;
+    top: -128px;
+
+    image-rendering: pixelated;
+}
+
+#ginger-score {
+    position: absolute;
+
+    top: 5%;
+    left: 5%;
+
+    font-family: "Silkscreen", sans-serif;
+    font-size: 32px;
+
+    color: white;
+    text-shadow: 3px 3px 0 black;
+
+    z-index: 10;
+}
+
+@keyframes loopBackground {
+    from {
+        background-position-x: 0;
+    }
+
+    to {
+        background-position-x: -1920px;
+    }
+}
+
+/*Loop forest animation*/
+@keyframes loopForest {
+    from {
+        background-position-x: 0;
+    }
+
+    to {
+        background-position-x: -2016px;
+    }
+}
+
+/*Loop staggered forest animation*/
+@keyframes loopForestStaggered {
+    from {
+        background-position-x: 28px;
+    }
+
+    to {
+        background-position-x: -1988px;
+    }
+}

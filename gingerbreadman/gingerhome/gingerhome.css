@@ -1,0 +1,79 @@
+#game-container {
+    background-color: #E0EFEE;
+}
+
+#map-background {
+    z-index: 0;
+}
+
+#character {
+    z-index: 2;
+}
+
+/*Shared properties for border trees*/
+.border-trees {
+    position: absolute;
+
+    background-image: url("../../assets/tree.png");
+    background-size: 56px 95px;
+    background-color: transparent;
+
+    image-rendering: pixelated;
+
+    z-index: 1;
+}
+
+/*Trees at the top of the map*/
+#trees-top {
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 95px;
+    /*Allows for creation of multiple trees*/
+    background-repeat: repeat-x;
+}
+
+/*Trees at the bottom of the map*/
+#trees-bottom {
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 95px;
+
+    background-repeat: repeat-x;
+}
+
+/*Trees on the left of the map*/
+#trees-left {
+    top: 95px;
+    bottom: 95px;
+    left: 0;
+
+    width: 56px;
+
+    background-repeat: repeat-y;
+}
+
+/*Trees on the upper right of the map*/
+#trees-right-top {
+    top: 95px;
+    right: 0;
+
+    width: 56px;
+    height: 475px;
+
+    background-repeat: repeat-y;
+}
+
+/*Trees on the lower right of the map*/
+#trees-right-bottom {
+    top: 795px;
+    bottom: 95px;
+    right: 0;
+
+    width: 56px;
+
+    background-repeat: repeat-y;
+}

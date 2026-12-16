@@ -38,13 +38,15 @@ body {
     height: 1080px;
 }
 
+/*Container for the character image*/
 #character {
     position: absolute;
     width: 64px;
     height: 64px;
-    overflow: hidden;
+    overflow: hidden; /*Hides extra sprites so that one appears on screen at a time*/
 }
 
+/*Controls the sprite image and how it looks itself*/
 .character-sprite {
     position: absolute;
     width: 256px;

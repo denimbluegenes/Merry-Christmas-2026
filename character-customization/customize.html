@@ -17,15 +17,92 @@
 
 <body>
     <div id="character-customization">
+        <div id="fade-screen"></div>
         <img id="title-background" src="../assets/title-background.png" alt="Snow background">
 
         <div id="snow-layer"></div>
 
         <div id="character">
             <img class="character-sprite" src="../assets/character.png" alt="Player character">
+
         </div>
 
+        <div id="customization-ui">
+
+            <div id="item-options"></div>
+
+            <button class="customize-button" id="acc-button">
+                <img src="../assets/character/acc-icon.png" alt="Accessories">
+            </button>
+
+            <button class="customize-button" id="hair-button">
+                <img src="../assets/character/hair-icon.png" alt="Hair">
+            </button>
+
+            <button class="customize-button" id="shirt-button">
+                <img src="../assets/character/shirt-icon.png" alt="Shirt">
+            </button>
+
+            <button class="customize-button" id="scarf-button">
+                <img src="../assets/character/scarf-icon.png" alt="Scarf">
+            </button>
+
+
+            <img class="picked-tab" id="acc-picked" src="../assets/character/acc-picked.png" alt="Acc Tab">
+
+            <img class="picked-tab" id="hair-picked" src="../assets/character/hair-picked.png" alt="Hair Tab">
+
+            <img class="picked-tab" id="shirt-picked" src="../assets/character/shirt-picked.png" alt="Shirt Tab">
+
+            <img class="picked-tab" id="scarf-picked" src="../assets/character/scarf-picked.png" alt="Scarf Tab">
+
+            <!-- This is for color sliders (skin, pants omgee my numbner nine key syucks, and shoes)-->
+            <div class="color-controls" id="skin-controls">
+
+                <input type="range" class="color-slider hue-slider" id="skin-hue" min="0" max="360" value="0">
+
+                <input type="range" class="color-slider saturation-slider" id="skin-saturation" min="0" max="360"
+                    value="0">
+
+                <input type="range" class="color-slider lightness-slider" id="skin-lightness" min="0" max="360"
+                    value="0">
+
+            </div>
+
+            <div class="color-controls" id="pants-controls">
+
+                <input type="range" class="color-slider hue-slider" id="pants-hue" min="0" max="360" value="0">
+
+                <input type="range" class="color-slider saturation-slider" id="pants-saturation" min="0" max="360"
+                    value="0">
+
+                <input type="range" class="color-slider lightness-slider" id="pants-lightness" min="0" max="360"
+                    value="0">
+
+            </div>
+
+            <div class="color-controls" id="shoes-controls">
+
+                <input type="range" class="color-slider hue-slider" id="shoes-hue" min="0" max="360" value="0">
+
+                <input type="range" class="color-slider saturation-slider" id="shoes-saturation" min="0" max="360"
+                    value="0">
+
+                <input type="range" class="color-slider lightness-slider" id="shoes-lightness" min="0" max="360"
+                    value="0">
+
+            </div>
+
+            <div id="done-menu">
+                <button class="done-button" id="done-button">
+                    <img class="done-star" src="../assets/star.png" alt="">
+                    DONE
+                </button>
+
+            </div>
+        </div>
     </div>
+
     <script src="../shared/music.js"></script>
     <script src="../shared/snow.js"></script>
     <script src="customize.js"></script>

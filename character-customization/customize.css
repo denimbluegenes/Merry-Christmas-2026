@@ -18,6 +18,20 @@ body {
     z-index: 0;
 }
 
+#customization-ui {
+    position: absolute;
+
+    left: 50%;
+    top: 60%;
+
+    transform: translate(-50%, -50%) scale(1.2);
+
+    width: 700px;
+    height: 300px;
+
+    z-index: 3;
+}
+
 #character-customization {
     position: relative;
 
@@ -53,4 +67,260 @@ body {
     top: 0;
 
     image-rendering: pixelated;
+}
+
+/*-------------Color Sliders */
+
+.color-controls {
+    position: absolute;
+    left: 620px;
+    z-index: 1;
+    display: grid;
+    align-items: first baseline;
+}
+
+.color-slider {
+    position: absolute;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 120px;
+    height: 5px;
+
+    border: 2px solid #232f36;
+    border-radius: 0;
+    
+    cursor: pointer;
+}
+
+#skin-controls {
+    top: 30px;
+}
+
+#pants-controls {
+    top: 115px;
+}
+
+#shoes-controls {
+    top: 200px;
+}
+
+.hue-slider {
+    top: 0;
+
+    background: linear-gradient(to right,
+            red,
+            yellow,
+            lime,
+            cyan,
+            blue,
+            magenta,
+            red);
+}
+
+.saturation-slider {
+    top: 22px;
+
+    background: linear-gradient(to right,
+            gray,
+            red);
+}
+
+.lightness-slider {
+    top: 44px;
+
+    background: linear-gradient(to right,
+            black,
+            gray,
+            white);
+}
+
+/*item box*/
+#item-options {
+    position: absolute;
+
+    left: 80px;
+    top: 30px;
+
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    gap: 10px;
+
+    z-index: 5;
+}
+
+.item-button {
+    background: none;
+    border: none;
+    padding: 0;
+
+    cursor: pointer;
+}
+
+.item-box {
+    display: block;
+    image-rendering: pixelated;
+}
+
+/*background tab artwork*/
+.picked-tab {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    image-rendering: pixelated;
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+/*clickable icon*/
+.customize-button {
+    position: absolute;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    z-index: 6;
+}
+
+.customize-button img {
+    display: block;
+    image-rendering: pixelated;
+}
+
+/*butons on top of tab*/
+
+#acc-button {
+    left: 0px;
+    top: 26px;
+}
+
+#hair-button {
+    left: 0px;
+    top: 88px;
+}
+
+#shirt-button {
+    left: 0px;
+    top: 153px;
+}
+
+#scarf-button {
+    left: 0px;
+    top: 215px;
+}
+
+
+.customize-button:hover img {
+    filter: drop-shadow(3px 4px 2px rgba(0, 0, 0, 0.5));
+    animation: icon-bounce 0.5s steps(2) infinite;
+}
+
+@keyframes icon-bounce {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+        color: aliceblue;
+    }
+}
+
+/*-------------DONE BUTTON */
+
+#done-menu {
+    position: absolute;
+
+    left: 97%;
+    top: 110%;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 10;
+}
+
+.done-button {
+    font-family: "Silkscreen", sans-serif;
+    font-size: clamp(32px, 3vw, 48px);
+
+    color: rgba(142, 48, 48, 0.9);
+    text-shadow: 3px 3px 0 rgb(48, 45, 45);
+
+    background: transparent;
+    border: none;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 5px 20px;
+}
+
+.done-star {
+    width: clamp(40px, 4vw, 64px);
+    height: auto;
+
+    display: block;
+    flex-shrink: 0;
+
+    opacity: 0;
+
+    image-rendering: pixelated;
+}
+
+
+.done-button:hover .done-star {
+    filter: drop-shadow(3px 4px 2px black);
+    animation: star-bounce 0.5s steps(2) infinite;
+}
+
+.done-button:active {
+    transform: translateY(3px);
+    text-shadow: 1px 1px 0 rgb(48, 45, 45);
+}
+
+.done-button:active .done-star {
+    animation: none;
+    opacity: 1;
+    transform: translateY(3px);
+}
+
+.done-button:active {
+    color: rgb(228, 174, 76);
+}
+
+@keyframes star-bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+        opacity: 0.4;
+    }
+
+    50% {
+        transform: translateY(-8px);
+        opacity: 1;
+    }
+}
+
+
+/* fade transition */
+#fade-screen {
+    position: fixed;
+    inset: 0;
+    background: black;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 100;
+    transition: opacity 0.8s ease;
+}
+
+#fade-screen.active {
+    opacity: 1;
 }

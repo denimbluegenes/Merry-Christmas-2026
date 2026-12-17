@@ -11,6 +11,30 @@ const moveSpeed = 3;
 //Sets camera zoom
 zoomAmount = 2;
 
+//Map dimensions
+const mapWidth = 1920;
+const mapHeight = 1080;
+
+//Character dimensions
+const characterWidth = 64;
+const characterHeight = 64;
+
+//Tree dimensions
+const treeWidth = 56;
+const treeHeight = 95;
+
+//Tree collision padding
+const treePaddingX = 15;
+const treePaddingY = 20;
+
+//Exit boundaries
+const exitTop = 570;
+const exitBottom = 795;
+
+//Tracks whether the game is transitioning
+let isTransitioning = false;
+
+
 //Listens for input
 // //Checks the keys against key array in shared.js
 document.addEventListener("keydown", function (event) {
@@ -44,10 +68,107 @@ window.addEventListener("blur", function () {
 
 });
 
+
+//Checks if character is aligned with the exit
+function isAtExit() {
+
+    return (
+        characterY >= exitTop &&
+        characterY + characterHeight <= exitBottom
+    );
+
+}
+
+
+//Prevents character from walking through border trees
+function checkBoundaries(previousX) {
+
+    //Determines the collision boundaries
+    const minX = treeWidth - treePaddingX;
+
+    const rightBoundary =
+        mapWidth - characterWidth - treeWidth + treePaddingX;
+
+    const minY = treeHeight - treePaddingY;
+
+    const maxY =
+        mapHeight - characterHeight - treeHeight + treePaddingY;
+
+    //Top and bottom collisions
+    characterY = Math.max(
+        minY,
+        Math.min(characterY, maxY)
+    );
+
+    //Keeps character inside the opening while crossing
+    if (previousX > rightBoundary) {
+
+        characterY = Math.max(
+            exitTop,
+            Math.min(characterY, exitBottom - characterHeight)
+        );
+
+    }
+
+    //Normal right boundary
+    let maxX = rightBoundary;
+
+    //Allows character to walk through the opening
+    if (isAtExit()) {
+        maxX = mapWidth - characterWidth;
+    }
+
+    //Left and right collisions
+    characterX = Math.max(
+        minX,
+        Math.min(characterX, maxX)
+    );
+
+}
+
+
+//Checks if character touches the exit border
+function checkExit() {
+
+    //Prevents transition from happening twice
+    if (isTransitioning) return;
+
+    if (
+        isAtExit() &&
+        characterX + characterWidth >= mapWidth
+    ) {
+
+        isTransitioning = true;
+        isMoving = false;
+
+        //Fade screen to black
+        const fadeScreen = document.querySelector("#fade-screen");
+
+        fadeScreen.classList.add("active");
+
+        //Loads the gingerbread game
+        setTimeout(function () {
+
+            window.location.href = "../gingergame/ginger.html";
+
+        }, 800);
+
+    }
+
+}
+
+
 //Character movement
 function updateMovement() {
 
+    //Prevents movement during transition
+    if (isTransitioning) return;
+
     isMoving = false;
+
+    //Stores previous character position
+    const previousX = characterX;
+    const previousY = characterY;
 
     //Move left
     if (keys.a) {
@@ -77,9 +198,14 @@ function updateMovement() {
         isMoving = true;
     }
 
-    //Prevents character from leaving the map
-    characterX = Math.max(0, Math.min(characterX, 1920 - 64));
-    characterY = Math.max(0, Math.min(characterY, 1080 - 64));
+    //Checks tree collision boundaries
+    checkBoundaries(previousX);
+
+    //Checks if character actually moved
+    isMoving = (
+        characterX !== previousX ||
+        characterY !== previousY
+    );
 
     //Updates character position
     character.style.left = characterX + "px";
@@ -91,14 +217,19 @@ function updateMovement() {
     //Updates camera to follow character
     updateCamera();
 
+    //Checks if character reaches the exit
+    checkExit();
+
     requestAnimationFrame(updateMovement);
 }
+
 
 //Animation for walking
 setInterval(function () {
 
     //Checks if moving
     if (isMoving) {
+
         //Rolling through animation frame
         currentFrame = (currentFrame + 1) % 4;
 

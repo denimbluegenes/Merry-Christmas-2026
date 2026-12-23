@@ -6,6 +6,9 @@ const gameWorld = document.querySelector("#game-world");
 
 const cameraTarget = character; //The camera target will look for the regular "character" or the "running character"
 
+var sledScore = 0;
+var gingerBreadScore = 0;
+
 // --- MOVEMENT
 
 let currentFrame = 0; //Initial frame

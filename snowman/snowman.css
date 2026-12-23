@@ -1,0 +1,150 @@
+
+#game-container {
+    background-color: #E0EFEE;
+}
+
+#map-background {
+    z-index: 0;
+}
+
+#character {
+    z-index: 2;
+}
+
+/*Trees*/
+.border-trees {
+    position: absolute;
+
+    background-image: url("../assets/tree.png");
+    background-size: 56px 95px;
+    background-color: transparent;
+
+    image-rendering: pixelated;
+
+    z-index: 1;
+}
+
+
+/*Trees at the top of the map*/
+#trees-top {
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 95px;
+
+    background-repeat: repeat-x;
+}
+
+
+/*Trees at the bottom of the map*/
+#trees-bottom {
+    bottom: 0;
+    left: 0;
+
+    z-index: 3;
+
+    width: 100%;
+    height: 95px;
+
+    background-repeat: repeat-x;
+}
+
+
+/*Trees on the left of the map*/
+#trees-left {
+    top: 95px;
+    bottom: 95px;
+    left: 0;
+
+    width: 56px;
+
+    background-repeat: repeat-y;
+}
+
+
+/*Trees on the right of the map*/
+#trees-right {
+    top: 95px;
+    bottom: 95px;
+    right: 0;
+
+    width: 56px;
+
+    background-repeat: repeat-y;
+}
+
+/*The score pop up*/
+#score-popup {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: rgba(0, 0, 0, 0.5);
+
+    opacity: 1;
+
+    transition: opacity 0.8s ease-in-out;
+
+    z-index: 1000;
+}
+
+
+/*Hides the popup when inactive*/
+#score-popup[hidden] {
+    display: none;
+}
+
+/*Fades out the popup*/
+#score-popup.fade-out {
+    opacity: 0;
+}
+
+
+/*Score pop up design box*/
+#score-panel {
+    width: min(448px, 90vw);
+    aspect-ratio: 448 / 294;
+
+    background-image: url("../assets/snowman-ui.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+
+    image-rendering: pixelated;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+
+    font-family: "Silkscreen", monospace;
+    color: #293F4B;
+
+    text-align: center;
+}
+
+
+/*Popup title*/
+#score-panel h2 {
+    margin: 0;
+
+    font-size: 20px;
+}
+
+/*Score label*/
+.score-label {
+    font-size: 16px;
+}
+
+/*Player's final score*/
+#final-score {
+    font-size: 42px;
+    font-weight: bold;
+
+    margin: 10px 0;
+}

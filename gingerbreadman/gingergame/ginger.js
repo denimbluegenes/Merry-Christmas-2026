@@ -15,7 +15,7 @@ const scoreMinus = -50; //Minus 50
 let characterScore = 0;
 
 //Max 30 logs will spawn
-const maxLog = 20;
+const maxLog = 5;
 
 let logsCompleted = 0;
 
@@ -351,11 +351,20 @@ function endGame() {
 
     gameEnd = true;
 
+
     //Selects fadeScreen in CSS
     const fadeScreen = document.querySelector("#fade-screen");
 
-    //Turns it black FOR NOW
-    fadeScreen.classList.add("active");
+    //Saves player's final score
+    //Session storage is a built in JS class that can store variables in between pages when browsing on the same site
+    sessionStorage.setItem("gingerScore", characterScore);
+
+    //Transitions to snowman home
+    setTimeout(function () {
+
+        window.location.href = "../../snowman/snowman.html";
+
+    }, 800);
 }
 
 function completeLog() {
@@ -363,7 +372,7 @@ function completeLog() {
     logsCompleted++;
 
     if (logsCompleted >= maxLog) {
-        //endGame();
+        endGame();
     }
 }
 

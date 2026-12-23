@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="../shared/shared.css">
+    <link rel="stylesheet" href="snowman.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+
+    <title>Snowman Home</title>
+</head>
+
+<body>
+
+    <div id="game-container">
+
+        <!--Fade container-->
+        <div id="fade-screen"></div>
+
+        <div id="game-world">
+
+            <!--Background-->
+            <div id="map-background">
+                <img src="../assets/mainmap.png" alt="Main map">
+            </div>
+
+            <!--Trees surrounding the map-->
+            <div id="trees-top" class="border-trees"></div>
+            <div id="trees-bottom" class="border-trees"></div>
+            <div id="trees-left" class="border-trees"></div>
+            <div id="trees-right" class="border-trees"></div>
+
+            <!--Character-->
+            <div id="character">
+                <img class="character-sprite" src="../assets/character.png" alt="Player character">
+            </div>
+
+        </div>
+
+        <!--Score popup-->
+        <div id="score-popup" hidden>
+
+            <div id="score-panel">
+
+                <h2>Gingerbread Chase</h2>
+
+                <div class="score-label">YOUR SCORE</div>
+
+                <div id="final-score">0</div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="../shared/shared.js"></script>
+    <script src="snowman.js"></script>
+
+</body>
+
+</html>

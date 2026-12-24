@@ -3,9 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Player's House</title>
+    <title>Home</title>
+    <link rel="stylesheet" href="../shared/shared.css">
+    <link rel="stylesheet" href="home.css">
 </head>
+
 <body>
-    
+
+    <div id="game-container">
+
+        <div id="game-world">
+
+            <img id="map-background"
+                 src="../assets/home/homeroom.png" alt="">
+
+            <img id="home-mat" class="room-layer"
+                 src="../assets/home/matt.png" alt="">
+
+            <img id="home-bed" class="room-layer"
+                 src="../assets/home/bed.png" alt="">
+
+            <img id="home-table" class="room-layer"
+                 src="../assets/home/table.png" alt="">
+
+            <img id="home-tree"
+                 src="../assets/home/christmastree.png" alt="">
+
+            <div id="character">
+                <img class="character-sprite"
+                     src="../assets/character.png" alt="Character">
+            </div>
+
+        </div>
+        <div id="fade-screen"></div>
+
+    </div>
+
+    <script src="home.js"></script>
+
 </body>
 </html>

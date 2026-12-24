@@ -4,11 +4,61 @@
 }
 
 #map-background {
+    background-color: #B8B8B8;
     z-index: 0;
 }
 
 #character {
     z-index: 2;
+}
+
+/*Shared filler character properties*/
+.filler-character {
+    position: absolute;
+
+    width: 64px;
+    height: 64px;
+
+    overflow: hidden;
+
+    z-index: 2;
+}
+
+/*Filler character sprite sheet*/
+.filler-sprite {
+    position: absolute;
+
+    width: 256px;
+    height: 256px;
+
+    left: 0;
+    top: -192px;
+
+    image-rendering: pixelated;
+}
+
+/*First filler character position*/
+#filler-one {
+    left: 1290px;
+    top: 630px;
+}
+
+/*Second filler character position*/
+#filler-two {
+    left: 1430px;
+    top: 630px;
+}
+
+/*Tony's selected frame*/
+#filler-one .filler-sprite {
+    left: 0px;
+    top: 0px;
+}
+
+/*Erilyn's selected frame*/
+#filler-two .filler-sprite {
+    left: 0px;
+    top: 0px;
 }
 
 /*Trees*/
@@ -147,4 +197,251 @@
     font-weight: bold;
 
     margin: 10px 0;
+}
+
+/*Dialogue box container*/
+#dialogue-box {
+    position: absolute;
+
+    left: 50%;
+    bottom: 2%;
+
+    transform: translateX(-50%);
+
+    width: min(97%, 178vh);
+    aspect-ratio: 1915 / 516;
+
+    background-image: url("../assets/chatbox.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+
+    image-rendering: pixelated;
+
+    font-family: "Silkscreen", monospace;
+
+    padding: 0;
+    border: none;
+
+    z-index: 1001;
+}
+
+
+/*Hides dialogue when inactive*/
+#dialogue-box[hidden] {
+    display: none;
+}
+/*Character nameplate*/
+#dialogue-name {
+    position: absolute;
+
+    left: 2.5%;
+    top: 2%;
+
+    width: 26%;
+    height: 25%;
+
+    display: flex;
+    align-items: center;
+
+    margin: 0;
+
+    font-size: clamp(18px, 2.2vw, 42px);
+
+    color: #293F4B;
+}
+
+/*Main dialogue text*/
+#dialogue-text {
+    position: absolute;
+
+    top: 32%;
+    left: 3%;
+
+    width: 94%;
+    height: 49%;
+
+    margin: 0;
+
+    font-size: clamp(16px, 1.8vw, 36px);
+    line-height: 1.5;
+
+    color: white;
+
+    overflow-y: auto;
+}
+
+/*Continue prompt*/
+#dialogue-continue {
+    position: absolute;
+
+    bottom: 7%;
+    right: 3%;
+
+    font-size: clamp(12px, 1.2vw, 24px);
+
+    color: white;
+}
+
+
+/*Customized snowman map*/
+#snowman-map-canvas {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 1920px;
+    height: 1080px;
+
+    image-rendering: pixelated;
+}
+
+
+/*Custom grid*/
+#snowman-customization {
+    position: absolute;
+    inset: 0;
+
+    background-color: #B8B8B8;
+
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+
+    padding: 1.5%;
+
+    gap: 10px;
+
+    font-family: "Silkscreen", monospace;
+
+    color: #293F4B;
+
+    z-index: 1002;
+}
+
+
+/*Hides customization when inactive*/
+#snowman-customization[hidden] {
+    display: none;
+}
+
+
+/*Snowman preview*/
+#snowman-preview {
+    width: 100%;
+    height: 100%;
+
+    min-height: 0;
+
+    object-fit: contain;
+
+    image-rendering: pixelated;
+}
+
+
+/*Customization menu*/
+#snowman-customization-panel {
+    border: 24px solid transparent;
+
+    border-image-source:
+        url("../assets/snowman-ui.png");
+
+    border-image-slice: 32 fill;
+    border-image-repeat: round;
+
+    padding: 10px 20px;
+
+    text-align: center;
+}
+
+
+#snowman-customization-panel h2 {
+    margin: 0 0 15px;
+}
+
+
+/*Hats, noses and scarves*/
+#snowman-option-groups {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+
+/*Individual accessory category*/
+.snowman-category {
+    min-width: 0;
+}
+
+
+.snowman-category h3 {
+    margin: 0 0 10px;
+}
+
+
+.snowman-options {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 8px;
+}
+
+
+/*Accessory selection buttons*/
+.snowman-option {
+    width: 100px;
+
+    padding: 5px;
+
+    background-color: #C9D1C8;
+
+    border: 3px solid #7895A5;
+
+    font-family: inherit;
+
+    cursor: pointer;
+}
+
+
+.snowman-option canvas {
+    display: block;
+
+    width: 100%;
+
+    image-rendering: pixelated;
+}
+
+
+/*Selected accessory*/
+.snowman-option.selected {
+    background-color: #F4EEE1;
+
+    border-color: #A84F37;
+}
+
+
+/*Done button*/
+#snowman-done {
+    margin-top: 10px;
+
+    padding: 10px 30px;
+
+    background-color: #A84F37;
+
+    border: 2px solid #59362D;
+
+    color: white;
+
+    font-family: inherit;
+    font-size: 20px;
+
+    cursor: pointer;
+}
+
+
+#snowman-done:disabled {
+    opacity: 0.5;
+    cursor: default;
 }

@@ -1,0 +1,66 @@
+/*Outside background*/
+body {
+    background-color: black;
+}
+
+/*The 228 x 228 room enlarged 4 times*/
+#game-world {
+    width: 912px;
+    height: 912px;
+    transform-origin: top left;
+}
+
+#game-world img {
+    image-rendering: pixelated;
+    pointer-events: none;
+    user-select: none;
+}
+
+/*Room layers already have their objects positioned*/
+#map-background,
+.room-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 912px;
+    height: 912px;
+}
+
+#map-background {
+    z-index: 0;
+}
+
+#home-mat {
+    z-index: 1;
+}
+
+/*Layer order is based on the object's bottom edge*/
+#home-bed {
+    z-index: 428;
+}
+
+#home-table {
+    z-index: 720;
+}
+
+/*Tree's original size is 57 x 104*/
+#home-tree {
+    position: absolute;
+    left: 640px;
+    top: 16px;
+    width: 228px;
+    height: 416px;
+    z-index: 432;
+}
+
+/*Triple the original 64px character frame*/
+#character {
+    width: 192px;
+    height: 192px;
+    overflow: hidden;
+}
+
+.character-sprite {
+    width: 768px;
+    height: 768px;
+}

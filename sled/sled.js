@@ -73,7 +73,7 @@ let dialogueIndex = 0;
 const arrivalDialogue = [
     {
         name: "Erilyn",
-        text: "Hey! Merry Christmas! Tony and J are about to go sledding. Wanna come with us?",
+        text: "Hey! Merry Christmas! Tony and I are about to go sledding. Wanna come with us?",
         choices: [
             {
                 text: "Of course! That sounds like so much fun!",

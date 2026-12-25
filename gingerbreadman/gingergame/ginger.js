@@ -15,7 +15,7 @@ const scoreMinus = -50; //Minus 50
 let characterScore = 0;
 
 //Max 30 logs will spawn
-const maxLog = 5;
+const maxLog = 30;
 
 let logsCompleted = 0;
 

@@ -320,7 +320,7 @@
     }
 
 
-    //Closes only Chubman's dialogue without starting snowman customization
+    //Closes only Chubman's dialogue
     function closeChubmanDialogue() {
 
         hasTalkedToChubman = true;
@@ -347,8 +347,6 @@
 
     }
 
-
-    //Handles Chubman's controls before the existing snowman dialogue listener
     document.addEventListener("keydown", function (event) {
 
         if (!isChubmanDialogueOpen) return;
@@ -388,7 +386,7 @@
 
             event.stopImmediatePropagation();
 
-            //Allows Space to activate a focused choice button
+            //Allows Space to continue
             if (
                 isChoosingChubmanDialogue &&
                 event.target?.closest?.(".chubman-choice")
@@ -406,8 +404,6 @@
 
     }, true);
 
-
-    //Checks proximity without replacing the existing snowman movement loop
     requestAnimationFrame(checkChubmanInteraction);
 
 })();

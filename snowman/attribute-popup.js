@@ -93,7 +93,6 @@ function showAttributePopup(onContinue = null) {
 
     afterAttributePopup = onContinue;
 
-    //Uses the same movement lock as the gingerbread score popup
     isPopupOpen = true;
 
     isMoving = false;
@@ -124,17 +123,13 @@ function closeAttributePopup() {
 
     afterAttributePopup = null;
 
-    //Optionally continues to the next level after reading the result
     if (typeof onContinue === "function") onContinue();
 
 }
 
-
-//Player can close the popup using the continue button
 attributeContinue.addEventListener("click", closeAttributePopup);
 
-
-//Player can also close the popup using Space
+//Space to close popup
 document.addEventListener("keydown", function (event) {
 
     if (!isAttributePopupOpen) return;

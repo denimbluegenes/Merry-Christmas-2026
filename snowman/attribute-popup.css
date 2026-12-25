@@ -1,4 +1,4 @@
-/*Attribute result overlay stays fixed to the screen*/
+
 #attribute-popup {
     position: absolute;
     inset: 0;
@@ -14,7 +14,7 @@
     display: none;
 }
 
-/*Uses the original snowman UI panel proportions*/
+/*Panel sizing*/
 #attribute-panel {
     box-sizing: border-box;
     width: min(448px, 90vw, 140vh);
@@ -34,7 +34,7 @@
     overflow: hidden;
 }
 
-/*Highest attribute*/
+/*Title*/
 #attribute-title {
     margin: 0;
     font-size: clamp(18px, 3vw, 28px);
@@ -44,7 +44,7 @@
     flex-shrink: 0;
 }
 
-/*Custom attribute description*/
+/*Personality description*/
 #attribute-description {
     margin: 0;
     font-size: clamp(12px, 1.8vw, 16px);
@@ -64,7 +64,7 @@
     white-space: pre-line;
 }
 
-/*Closes the attribute popup*/
+
 #attribute-continue {
     font-family: inherit;
     font-size: clamp(10px, 1.4vw, 13px);

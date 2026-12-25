@@ -325,3 +325,93 @@ body {
 #fade-screen.active {
     opacity: 1;
 }
+
+/*Fit the original panels on screen and keep the enlarged preview above them*/
+#character-customization {
+    --customization-scale: 1;
+    --customization-top: 160px;
+    --preview-top: 100px;
+    --preview-scale: 1.7;
+}
+
+#customization-ui {
+    width: 779px;
+    height: 293px;
+    top: var(--customization-top);
+    transform: translateX(-50%) scale(var(--customization-scale));
+    transform-origin: top center;
+}
+
+#character {
+    top: var(--preview-top);
+    translate: none;
+    transform: translate(-50%, -50%) scale(var(--preview-scale));
+    image-rendering: pixelated;
+}
+
+#character .character-sprite {
+    width: 256px;
+    height: 256px;
+}
+
+/*Show the real item artwork inside each existing item box*/
+.item-button {
+    position: relative;
+    width: 54px;
+    height: 70px;
+}
+
+.item-preview {
+    position: absolute;
+    left: 5px;
+    top: 15px;
+    width: 44px;
+    height: 44px;
+    pointer-events: none;
+    image-rendering: pixelated;
+}
+
+.item-none {
+    position: absolute;
+    top: 31px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #293f4b;
+    font: 10px "Silkscreen", monospace;
+    pointer-events: none;
+}
+
+.item-button:focus-visible,
+.customize-button:focus-visible,
+.color-slider:focus-visible {
+    outline: 2px solid #293f4b;
+    outline-offset: 2px;
+}
+
+#done-menu {
+    left: auto;
+    right: 0;
+    top: calc(100% + 4px);
+    transform: none;
+}
+
+.done-button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+#character-load-status {
+    position: absolute;
+    left: 80px;
+    bottom: 12px;
+    width: 380px;
+    margin: 0;
+    color: #293f4b;
+    font: 12px "Silkscreen", monospace;
+    z-index: 6;
+}
+
+#character-load-status[hidden] {
+    display: none;
+}

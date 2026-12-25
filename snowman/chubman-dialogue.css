@@ -1,4 +1,4 @@
-/*Chubman stands near the player's entrance*/
+/*Chubman position*/
 #chubman {
     position: absolute;
     left: 340px;
@@ -9,7 +9,6 @@
     z-index: 2;
 }
 
-/*First frame in the left-facing row*/
 #chubman .chubman-sprite {
     position: absolute;
     width: 256px;
@@ -19,7 +18,6 @@
     image-rendering: pixelated;
 }
 
-/*Only affects the chatbox during Chubman's conversation*/
 #dialogue-box.chubman-dialogue {
     position: absolute;
     left: 50%;
@@ -43,7 +41,7 @@
     display: none;
 }
 
-/*Speaker name inside the top-left tab*/
+/*Name on chatbox*/
 #dialogue-box.chubman-dialogue #dialogue-name {
     position: absolute;
     left: 3%;
@@ -75,7 +73,6 @@
     font-size: clamp(10px, 1.2vw, 16px);
 }
 
-/*Choice buttons sit in the main text area*/
 #chubman-choices {
     position: absolute;
     left: 3%;
@@ -91,7 +88,7 @@
     padding: 4px;
 }
 
-/*Individual responses use the snowman-ui image*/
+/*Button choice on chatbox*/
 .chubman-choice {
     height: 100%;
     max-height: 144px;

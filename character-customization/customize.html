@@ -29,26 +29,26 @@
 
         <div id="customization-ui">
 
-            <div id="item-options"></div>
+            <div id="item-options" role="group" aria-label="Customization items"></div>
 
-            <button class="customize-button" id="acc-button">
-                <img src="../assets/character/acc-icon.png" alt="Accessories">
+            <button class="customize-button" id="acc-button" type="button" aria-label="Hats" title="Hats" aria-pressed="false">
+                <img src="../assets/character/acc-icon.png" alt="Hats">
             </button>
 
-            <button class="customize-button" id="hair-button">
+            <button class="customize-button" id="hair-button" type="button" aria-label="Hair" title="Hair" aria-pressed="false">
                 <img src="../assets/character/hair-icon.png" alt="Hair">
             </button>
 
-            <button class="customize-button" id="shirt-button">
+            <button class="customize-button" id="shirt-button" type="button" aria-label="Shirts" title="Shirts" aria-pressed="false">
                 <img src="../assets/character/shirt-icon.png" alt="Shirt">
             </button>
 
-            <button class="customize-button" id="scarf-button">
-                <img src="../assets/character/scarf-icon.png" alt="Scarf">
+            <button class="customize-button" id="scarf-button" type="button" aria-label="Accessories" title="Accessories" aria-pressed="false">
+                <img src="../assets/character/scarf-icon.png" alt="Accessories">
             </button>
 
 
-            <img class="picked-tab" id="acc-picked" src="../assets/character/acc-picked.png" alt="Acc Tab">
+            <img class="picked-tab" id="acc-picked" src="../assets/character/acc-picked.png" alt="Hats Tab">
 
             <img class="picked-tab" id="hair-picked" src="../assets/character/hair-picked.png" alt="Hair Tab">
 
@@ -59,42 +59,38 @@
             <!-- This is for color sliders (skin, pants omgee my numbner nine key syucks, and shoes)-->
             <div class="color-controls" id="skin-controls">
 
-                <input type="range" class="color-slider hue-slider" id="skin-hue" min="0" max="360" value="0">
+                <input type="range" class="color-slider hue-slider" id="skin-hue" min="0" max="360" value="30" aria-label="Skin hue">
 
-                <input type="range" class="color-slider saturation-slider" id="skin-saturation" min="0" max="360"
-                    value="0">
+                <input type="range" class="color-slider saturation-slider" id="skin-saturation" min="0" max="100" value="60" aria-label="Skin saturation">
 
-                <input type="range" class="color-slider lightness-slider" id="skin-lightness" min="0" max="360"
-                    value="0">
+                <input type="range" class="color-slider lightness-slider" id="skin-lightness" min="0" max="100" value="69" aria-label="Skin lightness">
 
             </div>
 
             <div class="color-controls" id="pants-controls">
 
-                <input type="range" class="color-slider hue-slider" id="pants-hue" min="0" max="360" value="0">
+                <input type="range" class="color-slider hue-slider" id="pants-hue" min="0" max="360" value="0" aria-label="Pants hue">
 
-                <input type="range" class="color-slider saturation-slider" id="pants-saturation" min="0" max="360"
-                    value="0">
+                <input type="range" class="color-slider saturation-slider" id="pants-saturation" min="0" max="100" value="96" aria-label="Pants saturation">
 
-                <input type="range" class="color-slider lightness-slider" id="pants-lightness" min="0" max="360"
-                    value="0">
+                <input type="range" class="color-slider lightness-slider" id="pants-lightness" min="0" max="100" value="44" aria-label="Pants lightness">
 
             </div>
 
             <div class="color-controls" id="shoes-controls">
 
-                <input type="range" class="color-slider hue-slider" id="shoes-hue" min="0" max="360" value="0">
+                <input type="range" class="color-slider hue-slider" id="shoes-hue" min="0" max="360" value="0" aria-label="Shoes hue">
 
-                <input type="range" class="color-slider saturation-slider" id="shoes-saturation" min="0" max="360"
-                    value="0">
+                <input type="range" class="color-slider saturation-slider" id="shoes-saturation" min="0" max="100" value="96" aria-label="Shoes saturation">
 
-                <input type="range" class="color-slider lightness-slider" id="shoes-lightness" min="0" max="360"
-                    value="0">
+                <input type="range" class="color-slider lightness-slider" id="shoes-lightness" min="0" max="100" value="44" aria-label="Shoes lightness">
 
             </div>
 
+            <p id="character-load-status" role="status">Loading character items...</p>
+
             <div id="done-menu">
-                <button class="done-button" id="done-button">
+                <button class="done-button" id="done-button" type="button" disabled>
                     <img class="done-star" src="../assets/star.png" alt="">
                     DONE
                 </button>

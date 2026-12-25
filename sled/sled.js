@@ -3,6 +3,9 @@ const sledMusic = new Audio("../assets/music/sled.mp3");
 sledMusic.volume = 0.4;
 sledMusic.loop = true;
 
+//Camera zoom amount
+zoomAmount = 1.55;
+
 // const = variabables dont plan to assign
 // let = varibale for value changing during js/gameplay
 const sled = document.querySelector("#sled");
@@ -14,7 +17,7 @@ let sleddingObstacles = [];
 
 // now im adding bells yay ...im surprised how far ive learned
 let jingleBells = [];
-let sledScore = 0;
+sledScore = 0; //Reset score to 0
 let bellsSpawned = 0;
 const totalBells = 40;
 
@@ -26,6 +29,15 @@ let obstacleSpawnDelay = 100;
 // controls how often they appear for bells
 let bellSpawnTimer = 0;
 let bellSpawnDelay = 190;
+
+//Character starting position
+character.style.left = "30px";
+character.style.top = "510px";
+
+//Face right
+currentDirection = 2;
+
+updateCamera();
 
 // horiztonal lanes
 const candyCaneLanes = [20, 38, 62, 85];
@@ -840,7 +852,7 @@ function sledRideAway(){
     setTimeout(function() {
 
         window.location.href =
-        "../gingerbreadman/gingerbread.html";
+        "../gingerbreadman/gingerhome/gingerhome.html";
 
     }, 800);
 }

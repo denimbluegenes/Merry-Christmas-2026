@@ -44,6 +44,25 @@
                 src="../assets/sled.png"
                 alt="Player sled"
                 >
+
+                <!--NPCs waiting on their own sleds-->
+                <div id="tony-sled" class="npc-sled">
+                    <img class="npc-sled-image"
+                         src="../assets/sled.png" alt="Tony's sled">
+                    <div class="npc-character-frame">
+                        <img class="npc-sprite"
+                             src="../assets/tony.png" alt="Tony">
+                    </div>
+                </div>
+
+                <div id="erilyn-sled" class="npc-sled">
+                    <img class="npc-sled-image"
+                         src="../assets/sled.png" alt="Erilyn's sled">
+                    <div class="npc-character-frame">
+                        <img class="npc-sprite"
+                             src="../assets/erilyn.png" alt="Erilyn">
+                    </div>
+                </div>
             </div>
 
             <!--holds the player and sled together for actual level-->
@@ -86,7 +105,26 @@
                 >
                 </div>
             </div>
-        </div>  
+        </div>
+
+        <!--Arrival dialogue: outside game-world so it stays fixed to the screen-->
+        <div id="arrival-dialogue" role="dialog" aria-modal="true"
+             aria-labelledby="dialogue-name" aria-describedby="dialogue-text"
+             tabindex="-1" hidden>
+
+            <div id="dialogue-box">
+                <h2 id="dialogue-name"></h2>
+                <p id="dialogue-text" aria-live="polite"></p>
+
+                <!--Player responses occupy the main dialogue area-->
+                <div id="dialogue-choices" role="group"
+                     aria-label="Choose a response" hidden></div>
+
+                <span id="dialogue-continue">SPACE to continue</span>
+            </div>
+
+        </div>
+
     </div>
 
     

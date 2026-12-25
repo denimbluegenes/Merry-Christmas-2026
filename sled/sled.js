@@ -3,12 +3,12 @@ const sledMusic = new Audio("../assets/music/sled.mp3");
 sledMusic.volume = 0.4;
 sledMusic.loop = true;
 
-//Camera zoom amount
-zoomAmount = 1.55;
-
 // const = variabables dont plan to assign
 // let = varibale for value changing during js/gameplay
 const sled = document.querySelector("#sled");
+
+//NPC sleds in the exploration area
+const npcSleds = document.querySelectorAll("#game-world .npc-sled");
 const obstacleLayer = document.querySelector("#sledding-obstacle-layer");
 const scoreNumber = document.querySelector("#score-number");
 
@@ -17,9 +17,14 @@ let sleddingObstacles = [];
 
 // now im adding bells yay ...im surprised how far ive learned
 let jingleBells = [];
-sledScore = 0; //Reset score to 0
+sledScore = 0;
 let bellsSpawned = 0;
 const totalBells = 40;
+
+//Sled movements
+let npcSleddingStarted = false;
+const npcSledSpeed = 3;
+const downhillStartX = 800;
 
 
 //controls how often they appear for candy
@@ -29,15 +34,6 @@ let obstacleSpawnDelay = 100;
 // controls how often they appear for bells
 let bellSpawnTimer = 0;
 let bellSpawnDelay = 190;
-
-//Character starting position
-character.style.left = "30px";
-character.style.top = "510px";
-
-//Face right
-currentDirection = 2;
-
-updateCamera();
 
 // horiztonal lanes
 const candyCaneLanes = [20, 38, 62, 85];
@@ -61,15 +57,242 @@ let sledGameStarted = false;
 let sledGameEnded = false;
 const sledGameDuration = 75000;
 
+//Dialogue elements
+const dialogueOverlay = document.querySelector("#arrival-dialogue");
+const dialogueName = document.querySelector("#dialogue-name");
+const dialogueText = document.querySelector("#dialogue-text");
+const dialogueContinue = document.querySelector("#dialogue-continue");
+const dialogueChoices = document.querySelector("#dialogue-choices");
+
+let isDialogueOpen = false;
+let isChoosingDialogue = false;
+let dialogueLines = [];
+let dialogueIndex = 0;
+
+//Arrival conversation: edit these lines and choices to change the story
+const arrivalDialogue = [
+    {
+        name: "Erilyn",
+        text: "Hey! Merry Christmas! Tony and J are about to go sledding. Wanna come with us?",
+        choices: [
+            {
+                text: "Of course! That sounds like so much fun!",
+                response: [
+                    {
+                        name: "Tony",
+                        text: "See you down the hill!"
+                    }
+                ]
+            },
+            {
+                text: "With you two lovebirds? I guess I can tag along…",
+                response: [
+                    {
+                        name: "Erilyn",
+                        text: "Of course come along!"
+                    }
+                ]
+            }
+        ]
+    },
+
+    {
+        name: "Erilyn",
+        text: "Walk over to your sled and press E when you're ready."
+    }
+
+];
+
+//Opens any conversation and temporarily disables gameplay
+function openDialogue(messages) {
+
+    if (!Array.isArray(messages) || messages.length === 0) return;
+
+    dialogueLines = [...messages];
+    dialogueIndex = 0;
+    isDialogueOpen = true;
+    isMoving = false;
+
+    for (const key in keys) keys[key] = false;
+
+    dialogueOverlay.hidden = false;
+    showDialogueLine();
+
+}
+
+//Displays the NPC's dialogue first
+function showDialogueLine() {
+
+    const line = dialogueLines[dialogueIndex];
+
+    if (!line) {
+        closeDialogue();
+        return;
+    }
+
+    isChoosingDialogue = false;
+
+    dialogueName.textContent = line.name;
+    dialogueText.textContent = line.text;
+    dialogueText.hidden = false;
+
+    //Hide any response options from the previous line
+    dialogueChoices.replaceChildren();
+    dialogueChoices.hidden = true;
+
+    dialogueContinue.textContent = "SPACE to continue";
+
+    dialogueOverlay.setAttribute("aria-describedby", "dialogue-text");
+    dialogueOverlay.focus({ preventScroll: true });
+
+}
+
+//Replaces the NPC dialogue with the player's choices, in the same box
+function showDialogueChoices() {
+
+    const choices = dialogueLines[dialogueIndex].choices || [];
+
+    if (choices.length === 0) return;
+
+    isChoosingDialogue = true;
+
+    //The name tab now belongs to the player
+    dialogueName.textContent = "You";
+
+    //Replace the main text with response buttons
+    dialogueText.hidden = true;
+    dialogueChoices.replaceChildren();
+    dialogueChoices.hidden = false;
+
+    dialogueContinue.textContent = "Choose a response";
+
+    choices.forEach(function (choice, index) {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.classList.add("dialogue-choice");
+        button.textContent = choice.text;
+
+        button.addEventListener("click", function () {
+            chooseDialogue(index);
+        });
+
+        dialogueChoices.appendChild(button);
+
+    });
+
+    dialogueOverlay.setAttribute("aria-describedby", "dialogue-continue");
+    dialogueOverlay.focus({ preventScroll: true });
+
+}
+
+//Space advances ordinary dialogue or reveals choices after an NPC line
+function nextDialogue() {
+
+    if (!isDialogueOpen || isChoosingDialogue) return;
+
+    const line = dialogueLines[dialogueIndex];
+
+    //Show the response options before advancing to the next line
+    if (line.choices && line.choices.length > 0) {
+        showDialogueChoices();
+        return;
+    }
+
+    dialogueIndex++;
+    showDialogueLine();
+
+}
+
+//Adds the response for the selected answer, then continues the conversation
+function chooseDialogue(index) {
+
+    if (!isDialogueOpen || !isChoosingDialogue) return;
+
+    const line = dialogueLines[dialogueIndex];
+    const choices = line.choices || [];
+    const choice = choices[index];
+
+    if (!choice) return;
+
+    //Insert the chosen response immediately after the current line
+    dialogueLines.splice(
+        dialogueIndex + 1,
+        0,
+        ...(choice.response || [])
+    );
+
+    dialogueIndex++;
+    showDialogueLine();
+
+}
+
+//Closes dialogue and restores the player's controls
+function closeDialogue() {
+
+    dialogueOverlay.hidden = true;
+    dialogueChoices.hidden = true;
+    dialogueChoices.replaceChildren();
+    isDialogueOpen = false;
+    isChoosingDialogue = false;
+
+    for (const key in keys) keys[key] = false;
+
+    //Starts both NPC sledding animations
+    startNPCSledding();
+
+}
+
+//Dialogue controls: Space for normal lines, mouse or number keys for choices
+function handleDialogueKey(event) {
+
+    if (!isDialogueOpen) return false;
+
+    //Prevent movement and sled interaction during the conversation
+    const key = event.key.toLowerCase();
+    if (key in keys || key === "e") event.preventDefault();
+
+    if (isChoosingDialogue) {
+
+        //The number keys select the corresponding response
+        if (/^[1-9]$/.test(key)) {
+
+            event.preventDefault();
+
+            if (!event.repeat) chooseDialogue(Number(key) - 1);
+
+        } else if (event.code === "Space" &&
+            !event.target?.closest?.(".dialogue-choice")) {
+
+            //Space cannot skip a choice (focused buttons retain native controls)
+            event.preventDefault();
+
+        }
+
+    } else if (event.code === "Space") {
+
+        event.preventDefault();
+
+        if (!event.repeat) nextDialogue();
+
+    }
+
+    return true;
+
+}
+
+
+
 // spawn for stuff down the sled
-function spawnCandyCane () {
+function spawnCandyCane() {
     // only spawn when lvl 1 active
     if (!sledGameStarted || sledGameEnded) return;
 
     //count frames
     obstacleSpawnTimer++;
 
-    if(obstacleSpawnTimer < obstacleSpawnDelay) return;
+    if (obstacleSpawnTimer < obstacleSpawnDelay) return;
 
     //distance between 
     const minSpacing = 140;
@@ -83,7 +306,7 @@ function spawnCandyCane () {
     );
 
     // do not spawn if lane is busy
-    if (availableLanes.length ===0) return;
+    if (availableLanes.length === 0) return;
 
     //chooses free lane
     const lane = availableLanes[
@@ -93,7 +316,7 @@ function spawnCandyCane () {
     //creates candy cane
     const candy = document.createElement("img");
 
-    candy.src ="../assets/candy-cane.png";
+    candy.src = "../assets/candy-cane.png";
     candy.classList.add("candy-obstacle");
     candy.alt = "Candy cane obstacle";
     obstacleLayer.appendChild(candy);
@@ -119,21 +342,21 @@ function spawnJingleBell() {
 
     // stop once 15 bells have spawned
     if (bellsSpawned >= totalBells) return;
-    
+
     // count frames until next bell
     bellSpawnTimer++;
 
     // not time yet
-    if(bellSpawnTimer < bellSpawnDelay) return;
+    if (bellSpawnTimer < bellSpawnDelay) return;
 
     // bell creation
     const bell = document.createElement("img");
-    bell.src ="../assets/jinglebell.png";
+    bell.src = "../assets/jinglebell.png";
     bell.classList.add("jingle-bell");
 
     // creating lanes
-    const lane = candyCaneLanes [
-        Math.floor(Math.random() * candyCaneLanes.length)   
+    const lane = candyCaneLanes[
+        Math.floor(Math.random() * candyCaneLanes.length)
     ];
 
     obstacleLayer.appendChild(bell);
@@ -141,7 +364,7 @@ function spawnJingleBell() {
     jingleBells.push({
         element: bell,
         startX: lane,
-        side: lane < 50? "left" : "right",
+        side: lane < 50 ? "left" : "right",
         position: 40,
         speed: 0.25
     });
@@ -152,8 +375,65 @@ function spawnJingleBell() {
     bellSpawnTimer = 0;
 }
 
-function updateJingleBells(){
-    for (let i = jingleBells.length - 1; i >= 0; i --) {
+//Starts the NPC sledding animation
+function startNPCSledding() {
+
+    //Prevents animation from starting repeatedly
+    if (npcSleddingStarted) return;
+
+    npcSleddingStarted = true;
+
+    //Starts movement for both NPCs
+    npcSleds.forEach(function (npc) {
+
+        moveNPCSled(npc);
+
+    });
+
+}
+
+//Animation for NPC sled
+function moveNPCSled(npc) {
+
+    //Stores the NPC's starting position
+    let npcX = npc.offsetLeft;
+    let npcY = npc.offsetTop;
+
+    function slideDownHill() {
+
+        //Moves the NPC to the right
+        npcX += npcSledSpeed;
+
+        //Begins moving downhill
+        if (npcX >= downhillStartX) {
+
+            npcY += npcSledSpeed;
+
+        }
+
+        //Updates the entire NPC and sled container
+        npc.style.left = npcX + "px";
+        npc.style.top = npcY + "px";
+
+        //Stops once the NPC leaves the map
+        if (npcX >= 1930 || npcY >= 1115) {
+
+            npc.hidden = true;
+
+            return;
+
+        }
+
+        requestAnimationFrame(slideDownHill);
+
+    }
+
+    requestAnimationFrame(slideDownHill);
+
+}
+
+function updateJingleBells() {
+    for (let i = jingleBells.length - 1; i >= 0; i--) {
         const bell = jingleBells[i];
 
         // move down mountain
@@ -196,13 +476,13 @@ function updateJingleBells(){
         const bellRect = bell.element.getBoundingClientRect();
         const playerRect = sledPlayer.getBoundingClientRect();
 
-        const collected = 
-        bellRect.left < playerRect.right &&
-        bellRect.right > playerRect.left &&
-        bellRect.top < playerRect.bottom &&
-        bellRect.bottom > playerRect.top;
+        const collected =
+            bellRect.left < playerRect.right &&
+            bellRect.right > playerRect.left &&
+            bellRect.top < playerRect.bottom &&
+            bellRect.bottom > playerRect.top;
 
-        if(collected){
+        if (collected) {
             //adds x points i want
             sledScore += 100;
 
@@ -215,7 +495,7 @@ function updateJingleBells(){
             jingleBells.splice(i, 1);
 
             continue;
-            
+
         }
     }
 }
@@ -261,7 +541,7 @@ function updateSledding() {
         // check position of candy cane, character, and sled
         const candyRect = obstacle.element.getBoundingClientRect();
         const playerRect = sledPlayer.getBoundingClientRect();
-        
+
         const collisionLeft = playerRect.left + 35;
         const collisionRight = playerRect.right - 35;
 
@@ -270,7 +550,7 @@ function updateSledding() {
         const hitsHorizontally =
             candyRect.left < collisionRight &&
             candyRect.right > collisionLeft;
-            
+
         if (!obstacle.hasPassedPlayer) {
             obstacle.element.style.zIndex = "1";
         }
@@ -291,16 +571,14 @@ function updateSledding() {
                 obstacle.element.classList.add("hit");
 
                 // lose points
-                sledScore -=50;
+                sledScore -= 50;
                 scoreNumber.textContent = sledScore;
 
-                console.log ("Score:". sledScore);
+                console.log("Score:".sledScore);
             }
         }
     }
 }
-
-
 
 /*-----------------------------*/
 //character position
@@ -308,43 +586,43 @@ let playerPosition = 50;
 //speed for player
 let playerSpeed = 0;
 //tracks direction 
-let steeringDirection =0;
+let steeringDirection = 0;
 
 // end animation scale
 let sledEndscale = 1;
 
-function startSledLevel () {
+function startSledLevel() {
     isRidingSled = true;
 
     const fadeScreen = document.querySelector("#fade-screen");
 
     fadeScreen.classList.add("active");
 
-    setTimeout(function() {
+    setTimeout(function () {
 
-    //hides gameworld
-    gameWorld.style.display = "none";
-    //shows sled level
-    sledLevel.style.display = "block";
+        //hides gameworld
+        gameWorld.style.display = "none";
+        //shows sled level
+        sledLevel.style.display = "block";
 
-    sledGameStarted = true;
+        sledGameStarted = true;
 
 
-    // start level 1 music
-    sledMusic.currentTime = 0;
-    playMusic(sledMusic);
+        // start level 1 music
+        sledMusic.currentTime = 0;
+        playMusic(sledMusic);
 
-    setTimeout(function() {
-        endSledGame();
-    }, sledGameDuration);
+        setTimeout(function () {
+            endSledGame();
+        }, sledGameDuration);
 
-    playerPosition = 60;
-    playerSpeed = 0;
-    steeringDirection = 0;
+        playerPosition = 60;
+        playerSpeed = 0;
+        steeringDirection = 0;
 
-    sledPlayer.style.left = playerPosition + "%";
+        sledPlayer.style.left = playerPosition + "%";
 
-    fadeScreen.classList.remove("active");
+        fadeScreen.classList.remove("active");
 
     }, 800);
 }
@@ -354,7 +632,8 @@ const maxPlayerSpeed = 0.45;
 const acceleration = 0.08;
 
 //sled game key controls
-document.addEventListener("keydown", function(event) {
+document.addEventListener("keydown", function (event) {
+    if (isDialogueOpen || !sledGameStarted || sledGameEnded) return;
     const key = event.key.toLowerCase();
 
     if (key === "a") {
@@ -365,10 +644,10 @@ document.addEventListener("keydown", function(event) {
     }
 });
 
-document.addEventListener("keyup", function(event){
+document.addEventListener("keyup", function (event) {
     const key = event.key.toLowerCase();
 
-    if(key === "a" || key === "d") {
+    if (key === "a" || key === "d") {
         steeringDirection = 0;
     }
 });
@@ -396,23 +675,21 @@ function moveSledPlayer() {
     requestAnimationFrame(moveSledPlayer);
 
 }
- 
+
 moveSledPlayer();
 
 
 //--------------------------------------------
-const pageInfo = new URLSearchParams(window.location.search);
+// spawn inside left entrance
+character.style.left = "30px";
+character.style.top = "510px";
+currentDirection = 2;
+characterSprite.style.top = "-128px";
 
-if (pageInfo.get("from") === "home") {
-    // spawn inside left entrance
-    character.style.left = "30px";
-    character.style.top = "510px";
-}
-else {
-    // normal spawn
-    character.style.left = "300px";
-    character.style.top = "300px";
-}
+// normal spawn
+// Previous starting coordinates (kept for reference):
+// character.style.left = "300px";
+// character.style.top = "300px";
 
 updateCamera();
 
@@ -424,26 +701,26 @@ istouchingtree() = checks character overlaps with boundary
 */
 
 const treePositions = [];
-   
-    // top bound before diagonal hill 
-    // let x = where top row starts (left/right) | x<= = top row ends | += = spacing | y: how far down the top row sits //
-    for (let x = 0; x <= 730; x += 56) {
-        treePositions.push({ x: x, y:-40 });
-    }
 
-    // left boundary + opening //
-     for (let y = 0; y <= 420; y += 56) {
-        treePositions.push({ x: -20, y:y });
-    }
+// top bound before diagonal hill 
+// let x = where top row starts (left/right) | x<= = top row ends | += = spacing | y: how far down the top row sits //
+for (let x = 0; x <= 730; x += 56) {
+    treePositions.push({ x: x, y: -40 });
+}
 
-     for (let y = 600; y <= 1000; y += 56) {
-        treePositions.push({ x: -20, y:y });
-    }
-     for (let x = 35; x <= 1840; x += 56) {
-        treePositions.push({ x: x, y:1000 });
-    }
+// left boundary + opening //
+for (let y = 0; y <= 420; y += 56) {
+    treePositions.push({ x: -20, y: y });
+}
 
-treePositions.forEach(function(position) {
+for (let y = 600; y <= 1000; y += 56) {
+    treePositions.push({ x: -20, y: y });
+}
+for (let x = 35; x <= 1840; x += 56) {
+    treePositions.push({ x: x, y: 1000 });
+}
+
+treePositions.forEach(function (position) {
     const tree = document.createElement("img");
 
 
@@ -456,13 +733,13 @@ treePositions.forEach(function(position) {
     gameWorld.appendChild(tree);
 });
 
-const trees= document.querySelectorAll(".tree");
+const trees = document.querySelectorAll(".tree");
 
 function updateDepth() {
     // stay in middle//
     character.style.zIndex = 2;
 
-    trees.forEach(function(tree) {
+    trees.forEach(function (tree) {
         const treeY = tree.offsetTop;
 
         if (treeY === -40) {
@@ -487,8 +764,43 @@ function updateDepth() {
     });
 }
 
+//Collision between player and NPCs
+function isTouchingNPC(x, y) {
+
+    //Player collision box
+    const playerLeft = x + 14;
+    const playerRight = x + 48;
+    const playerTop = y + 12;
+    const playerBottom = y + 60;
+
+    //Checks each NPC individually
+    return [...npcSleds].some(function (npc) {
+
+        //Ignores NPCs that have left the map
+        if (npc.hidden) return false;
+
+        const npcLeft = npc.offsetLeft;
+        const npcRight = npc.offsetLeft + npc.offsetWidth;
+        const npcTop = npc.offsetTop - 25;
+        const npcBottom = npc.offsetTop + npc.offsetHeight;
+
+        return (
+            playerLeft < npcRight &&
+            playerRight > npcLeft &&
+            playerTop < npcBottom &&
+            playerBottom > npcTop
+        );
+
+    });
+
+}
+
+
+//Checks whether the player would collide with an NPC or their sled
 function isTouchingTree(x, y) {
-    return[...trees].some(function(tree) {
+
+    return [...trees].some(function (tree) {
+
         const treeX = tree.offsetLeft;
         const treeY = tree.offsetTop;
 
@@ -500,13 +812,13 @@ function isTouchingTree(x, y) {
         return (
             x < treeRight &&
             x + 64 > treeLeft &&
-            y< treeBottom &&
+            y < treeBottom &&
             y + 64 > treeTop
         );
+
     });
+
 }
-
-
 /* document.addEventListener("keydown", function(event) {
     console.log(event.key);
 }); */
@@ -516,377 +828,426 @@ keydown = means a key was presesd
 event.key = what key was pressed
 console.log = prints resulst in browser code */
 
-document.addEventListener("keydown", function(event) {
-    const key = event.key.toLowerCase();
+document.addEventListener("keydown", function (event) {
 
-    if (keys[key] !== undefined) {
-        keys[key] = true;
-    } // this is for one key hit done */
-    if (key === "e" && nearSled && !isRidingSled) {
-        
-        keys.w = false;
-        keys.a = false;
-        keys.s = false;
-        keys.d = false;
-        isMoving = false;
-        /*
-        sled. off sled = sleds horiz. position
-        sled.offsetsled top = vertixal psiton
-        pz - converst css in pizel calue*/
-        
-        // tells game that the player is riding
-        isRidingSled = true;
+            if (handleDialogueKey(event)) return;
 
-        //needs to place acharcer on sled first
-        character.style.left = (sled.offsetLeft - 7) + "px";
-        character.style.top = (sled.offsetTop - 35) + "px";
+            const key = event.key.toLowerCase();
 
-        //face right
-        characterSprite.style.top =  "-128px";
-        characterSprite.style.left = "0px";
+            if (keys[key] !== undefined) {
+                keys[key] = true;
+            } // this is for one key hit done */
+            if (key === "e" && nearSled && !isRidingSled) {
 
-        //animation sled start
-        sledStartTop = sled.offsetTop;
-        isSledMoving = true;
-        moveSled();
+                keys.w = false;
+                keys.a = false;
+                keys.s = false;
+                keys.d = false;
+                isMoving = false;
+                /*
+                sled. off sled = sleds horiz. position
+                sled.offsetsled top = vertixal psiton
+                pz - converst css in pizel calue*/
 
-        console.log("started lvl 1");
-    }
-    
-});
+                // tells game that the player is riding
+                isRidingSled = true;
 
-document.addEventListener("keyup", function(event) {
-    const key = event.key.toLowerCase();
+                //needs to place acharcer on sled first
+                character.style.left = (sled.offsetLeft - 7) + "px";
+                character.style.top = (sled.offsetTop - 35) + "px";
 
-    if (keys[key] !== undefined) {
-        keys[key] = false;
-    }
-});
+                //face right
+                characterSprite.style.top = "-128px";
+                characterSprite.style.left = "0px";
+
+                //animation sled start
+                sledStartTop = sled.offsetTop;
+                isSledMoving = true;
+                moveSled();
+
+                console.log("started lvl 1");
+            }
+
+        });
+
+    document.addEventListener("keyup", function (event) {
+        const key = event.key.toLowerCase();
+
+        if (keys[key] !== undefined) {
+            keys[key] = false;
+        }
+    });
 
 
-function moveCharacter() {
+    //Reset movement keys when leaving the browser window
+    window.addEventListener("blur", function () {
 
-    if (isRidingSled) {
-        requestAnimationFrame(moveCharacter);
-        return;
-    }
+        for (const key in keys) keys[key] = false;
 
-    const speed = 3;
-    
-    const oldX = character.offsetLeft;
-    const oldY = character.offsetTop;
+        steeringDirection = 0;
 
-    let nextX = character.offsetLeft;
-    let nextY = character.offsetTop;
+    });
 
-    if (keys.d) {
-        nextX += speed;
-        currentDirection = 2;
-    }
-    else if (keys.a) {
-        nextX -= speed;
-        currentDirection = 1;
-    }
-    else if (keys.w) {
-        nextY -= speed;
-        currentDirection = 3;
-    }
-    else if (keys.s) {
-        nextY += speed;
-        currentDirection = 0;
-    }
+    //Character movement in the exploration area
+    function moveCharacter() {
 
-     /*keep character inside map */
-    nextX = Math.max(0, Math.min(nextX, 1920 - 64));
-    nextY = Math.max(0, Math.min(nextY, 1080 - 64));
+        //Disables walking while riding sled or talking
+        if (isRidingSled || isDialogueOpen) {
 
-    /* tree coliision */
-    if(!isTouchingTree(nextX, nextY)) {
-        character.style.left = nextX + "px";
-        character.style.top = nextY + "px";
-    }
+            isMoving = false;
+            requestAnimationFrame(moveCharacter);
+            return;
 
+        }
+
+        const speed = 3;
+
+        //Stores previous character position
+        const oldX = character.offsetLeft;
+        const oldY = character.offsetTop;
+
+        let moveX = 0;
+        let moveY = 0;
+
+        //Move right
+        if (keys.d) {
+            moveX += 1;
+            currentDirection = 2;
+        }
+
+        //Move left
+        if (keys.a) {
+            moveX -= 1;
+            currentDirection = 1;
+        }
+
+        //Move up
+        if (keys.w) {
+            moveY -= 1;
+            currentDirection = 3;
+        }
+
+        //Move down
+        if (keys.s) {
+            moveY += 1;
+            currentDirection = 0;
+        }
+
+        //Keeps diagonal movement at the same speed
+        const length = Math.hypot(moveX, moveY) || 1;
+
+        let nextX = oldX + moveX / length * speed;
+        let nextY = oldY + moveY / length * speed;
+
+        /*keep character inside map */
+        nextX = Math.max(0, Math.min(nextX, 1920 - 64));
+        nextY = Math.max(0, Math.min(nextY, 1080 - 64));
+
+        /* tree coliision */
+        //Horizontal collision with trees and NPCs
+        if (
+            !isTouchingTree(nextX, oldY) &&
+            !isTouchingNPC(nextX, oldY)
+        ) {
+            character.style.left = nextX + "px";
+        }
+
+        //Vertical collision with trees and NPCs
+        if (
+            !isTouchingTree(character.offsetLeft, nextY) &&
+            !isTouchingNPC(character.offsetLeft, nextY)
+        ) {
+            character.style.top = nextY + "px";
+        }
+
+        //Checks if the character actually moved
         isMoving = (
             character.offsetLeft !== oldX ||
             character.offsetTop !== oldY
         );
 
-    characterSprite.style.top = -(currentDirection * 64) + "px";
-    
-    updateDepth();
-    checkSledDistance();
-    updateCamera();
-    requestAnimationFrame(moveCharacter);
-    checkHomeExit();
+        //Updates direction, layering, sled interaction, and camera
+        characterSprite.style.top = -(currentDirection * 64) + "px";
 
-}
-moveCharacter();
+        updateDepth();
+        checkSledDistance();
+        updateCamera();
+        checkHomeExit();
 
-/*
-nextX and next Y calc. where player wants to go (have to change statements bcs character is moving X position will pass boundaies)
-const old X/ y = remember current position
-requestanim = checks for movement
-offsetleft = current horizontal position
-offsettop = vertical
-offsettop: gets character current veritcal positon
-character.offsetLeft = reads the characters positoin
-add or subtract = calcualte new position 
-currentDirection = sprite roaw and frame 
-have to put the top (character sprite style) inside the event listener, if its outside it cannot register keys
-%4 - keeps the frame number cycling from 0 to 3 instead of continuing forever */
+        requestAnimationFrame(moveCharacter);
 
-setInterval(function() {
-    if (isRidingSled) {
-        currentFrame =0;
     }
-   else if (isMoving) {
-        currentFrame = (currentFrame + 1) % 4;
-    } else {
-        currentFrame = 0;
+
+    moveCharacter();
+
+    /*
+    nextX and next Y calc. where player wants to go (have to change statements bcs character is moving X position will pass boundaies)
+    const old X/ y = remember current position
+    requestanim = checks for movement
+    offsetleft = current horizontal position
+    offsettop = vertical
+    offsettop: gets character current veritcal positon
+    character.offsetLeft = reads the characters positoin
+    add or subtract = calcualte new position 
+    currentDirection = sprite roaw and frame 
+    have to put the top (character sprite style) inside the event listener, if its outside it cannot register keys
+    %4 - keeps the frame number cycling from 0 to 3 instead of continuing forever */
+
+    setInterval(function () {
+        if (isRidingSled) {
+            currentFrame = 0;
+        }
+        else if (isMoving) {
+            currentFrame = (currentFrame + 1) % 4;
+        } else {
+            currentFrame = 0;
+        }
+        characterSprite.style.left = -(currentFrame * 64) + "px";
+    }, 150);
+
+    /* 150 = every x milisecond (0.15 sec) = fast animation */
+
+    /* 
+    math abs = positive distance
+    distanceX = horizontal
+    distanceY - vertical */
+
+    function checkSledDistance() {
+        const playerX = character.offsetLeft;
+        const playerY = character.offsetTop;
+
+        const sledX = sled.offsetLeft;
+        const sledY = sled.offsetTop;
+
+        const distanceX = Math.abs(playerX - sledX);
+        const distanceY = Math.abs(playerY - sledY);
+
+        nearSled = distanceX < 80 && distanceY < 80;
     }
-    characterSprite.style.left = -(currentFrame *64) + "px";
-}, 150);
 
-/* 150 = every x milisecond (0.15 sec) = fast animation */
+    //fade animation // 
+    function loadMap(mapImage) {
+        const mapBackground = document.querySelector("#map-background");
+        //promise = waiting for new map image to load before continue 
+        return new Promise(function (resolve, reject) {
+            mapBackground.onload = function () {
+                resolve();
+            };
 
-/* 
-math abs = positive distance
-distanceX = horizontal
-distanceY - vertical */
+            mapBackground.onerror = function () {
+                reject("Map failed to load: " + mapImage);
+            };
 
-function checkSledDistance() {
-    const playerX = character.offsetLeft;
-    const playerY = character.offsetTop;
-
-    const sledX = sled.offsetLeft;
-    const sledY = sled.offsetTop;
-
-    const distanceX = Math.abs(playerX - sledX);
-    const distanceY = Math.abs(playerY - sledY);
-
-    nearSled = distanceX < 80 && distanceY < 80;
-}
-
-//fade animation // 
-function loadMap (mapImage) {
-    const mapBackground = document.querySelector("#map-background");
-    //promise = waiting for new map image to load before continue 
-    return new Promise(function(resolve,reject) {
-        mapBackground.onload = function() {
-            resolve();
-    };
-
-    mapBackground.onerror = function() {
-        reject("Map failed to load: " + mapImage);
-    };
-
-    mapBackground.src = mapImage;
-    });
-}
-
-
-function startLevelTransition (mapImage, spawnX, spawnY) {
-
-    const fadeScreen = document.querySelector("#fade-screen");
-
-    // fade
-    fadeScreen.classList.add("active");
-    
-    requestAnimationFrame(function(){
-    
-    
-    //waiting - this is a timer to wait for someting specific i want 
-    setTimeout(function() {
-
-        //Level 1
-        loadMap(mapImage).then(function() {
-
-            isSledMoving = false;
-
-            character.style.left = spawnX + "px";
-            character.style.top = spawnY + "px";
-
-            updateDepth();
-            updateCamera();
-
-            //Fade back in
-            fadeScreen.classList.remove("active");
-        
-        }).catch(function(error) {
-            console.log(error);
+            mapBackground.src = mapImage;
         });
-
-    }, 800);
-
-    });
-}
-
-function moveSled() {
-    if (!isSledMoving) return;
-    // fade into level 1 
-
-    //move right 
-    sled.style.left = (sled.offsetLeft +1 ) + "px";
-    character.style.left = (character.offsetLeft + 1) + "px";
-
-    //move down hill part
-    if (sled.offsetLeft >= 800){
-        sled.style.top = (sled.offsetTop + 1) + "px";
-        character.style.top = (character.offsetTop + 1) + "px";
     }
 
-    //fade after travel
-    if (sled.offsetTop >= sledStartTop + 200){
-        isSledMoving = false;
-        startSledLevel();
-        return;
+
+    function startLevelTransition(mapImage, spawnX, spawnY) {
+
+        const fadeScreen = document.querySelector("#fade-screen");
+
+        // fade
+        fadeScreen.classList.add("active");
+
+        requestAnimationFrame(function () {
+
+
+            //waiting - this is a timer to wait for someting specific i want 
+            setTimeout(function () {
+
+                //Level 1
+                loadMap(mapImage).then(function () {
+
+                    isSledMoving = false;
+
+                    character.style.left = spawnX + "px";
+                    character.style.top = spawnY + "px";
+
+                    updateDepth();
+                    updateCamera();
+
+                    //Fade back in
+                    fadeScreen.classList.remove("active");
+
+                }).catch(function (error) {
+                    console.log(error);
+                });
+
+            }, 800);
+
+        });
     }
 
-    updateCamera();
-    requestAnimationFrame(moveSled);
-}
+    function moveSled() {
+        if (!isSledMoving) return;
+        // fade into level 1 
 
-function fadeOutSledMusic() {
+        //move right 
+        sled.style.left = (sled.offsetLeft + 1) + "px";
+        character.style.left = (character.offsetLeft + 1) + "px";
 
-    const musicFade = setInterval(function() {
-
-        sledMusic.volume -= 0.05;
-
-        if (sledMusic.volume <= 0.004) {
-
-            clearInterval(musicFade);
-
-            sledMusic.pause();
-            sledMusic.currentTime = 0;
-
-            // reset volume for next time
-            sledMusic.volume = 0.4;
+        //move down hill part
+        if (sled.offsetLeft >= 800) {
+            sled.style.top = (sled.offsetTop + 1) + "px";
+            character.style.top = (character.offsetTop + 1) + "px";
         }
 
-    }, 100);
-}
+        //fade after travel
+        if (sled.offsetTop >= sledStartTop + 200) {
+            isSledMoving = false;
+            startSledLevel();
+            return;
+        }
 
-function endSledGame () {
-     
-    if (sledEndingStarted) return;
-
-    sledEndingStarted = true;;
-    sledGameEnded = true;
-
-    fadeOutSledMusic();
-
-    // stop level 1 music
-    fadeOutSledMusic();
-
-    // steering stops
-    steeringDirection = 0;
-    playerSpeed = 0;
-
-    // reset animatoin
-    sledEndscale = 1;
-
-    moveSledToCenter();
-}
-
-// aniamtion
-
-function moveSledToCenter () {
-    // move toward center
-    playerPosition += (50 - playerPosition) * 0.08;
-
-    sledPlayer.style.left = playerPosition + "%";
-
-    // keep move until center
-    if (Math.abs(playerPosition - 50) > 0.5) {
-        requestAnimationFrame(moveSledToCenter);
+        updateCamera();
+        requestAnimationFrame(moveSled);
     }
-    else {
-        playerPosition = 50;
-        sledPlayer.style.left = "50%";
 
-        sledRideAway();
+    function fadeOutSledMusic() {
 
+        const musicFade = setInterval(function () {
+
+            sledMusic.volume -= 0.05;
+
+            if (sledMusic.volume <= 0.004) {
+
+                clearInterval(musicFade);
+
+                sledMusic.pause();
+                sledMusic.currentTime = 0;
+
+                // reset volume for next time
+                sledMusic.volume = 0.4;
+            }
+
+        }, 100);
     }
-}
 
-function sledRideAway(){
+    function endSledGame() {
 
-    // move up
-    const currentBottom = parseFloat (
-        getComputedStyle(sledPlayer).bottom
-     );
+        if (sledEndingStarted) return;
 
-    sledPlayer.style.bottom = (currentBottom + 3) + "px";
+        sledEndingStarted = true;;
+        sledGameEnded = true;
 
-    // ho far sled traveled up
-    const currentTop = sledPlayer.offsetTop;
+        fadeOutSledMusic();
 
-    // slow shrink and end character
-    sledEndscale -= 0.006;
+        // stop level 1 music
+        fadeOutSledMusic();
 
-    // shrink smaller than 35%
-    sledEndscale = Math.max(0.35, sledEndscale);
-    
-    sledPlayer.style.transform =
-    `translateX(-50%) scale(${sledEndscale})`;
+        // steering stops
+        steeringDirection = 0;
+        playerSpeed = 0;
 
-    //stop near candy spawn area
-    if (currentTop > window.innerHeight * 0.4){
-        requestAnimationFrame(sledRideAway);
+        // reset animatoin
+        sledEndscale = 1;
+
+        moveSledToCenter();
     }
-    else {
-        fadeToGingerbread();
+
+    // aniamtion
+
+    function moveSledToCenter() {
+        // move toward center
+        playerPosition += (50 - playerPosition) * 0.08;
+
+        sledPlayer.style.left = playerPosition + "%";
+
+        // keep move until center
+        if (Math.abs(playerPosition - 50) > 0.5) {
+            requestAnimationFrame(moveSledToCenter);
+        }
+        else {
+            playerPosition = 50;
+            sledPlayer.style.left = "50%";
+
+            sledRideAway();
+
+        }
     }
- }
 
- // FOR GORT
+    function sledRideAway() {
 
- function fadeToGingerbread() {
+        // move up
+        const currentBottom = parseFloat(
+            getComputedStyle(sledPlayer).bottom
+        );
 
-    const fadeScreen = document.querySelector("#fade-screen");
+        sledPlayer.style.bottom = (currentBottom + 3) + "px";
 
-    // fade screen to black
-    fadeScreen.classList.add("active");
+        // ho far sled traveled up
+        const currentTop = sledPlayer.offsetTop;
 
-    // wait for fade animation
-    setTimeout(function() {
+        // slow shrink and end character
+        sledEndscale -= 0.006;
 
-        window.location.href =
-        "../gingerbreadman/gingerhome/gingerhome.html";
+        // shrink smaller than 35%
+        sledEndscale = Math.max(0.35, sledEndscale);
 
-    }, 800);
-}
+        sledPlayer.style.transform =
+            `translateX(-50%) scale(${sledEndscale})`;
 
-// ------------ FOR THE MAIN HTML ------------
-
-function checkHomeExit() {
-
-    const playerX = character.offsetLeft;
-    const playerY = character.offsetTop;
-
-    // player walks through left gap
-    if (
-        playerX <= 5 &&
-        playerY > 420 &&
-        playerY < 600
-    ) {
-        goToHome();
+        //stop near candy spawn area
+        if (currentTop > window.innerHeight * 0.4) {
+            requestAnimationFrame(sledRideAway);
+        }
+        else {
+            fadeToGingerbread();
+        }
     }
-}
 
-function goToHome() {
+    // FOR GORT
 
-    const fadeScreen = document.querySelector("#fade-screen");
+    function fadeToGingerbread() {
 
-    fadeScreen.classList.add("active");
+        const fadeScreen = document.querySelector("#fade-screen");
 
-    setTimeout(function() {
+        // fade screen to black
+        fadeScreen.classList.add("active");
 
-        window.location.href =
-            "../home/home.html?from=sled";
+        // wait for fade animation
+        setTimeout(function () {
 
-    }, 800);
-}
+            window.location.href =
+                "../gingerbreadman/gingerhome/gingerhome.html";
 
-// for gort if u want to test immeadaltiy 
-// startSledLevel ();
+        }, 800);
+    }
+
+    // ------------ FOR THE MAIN HTML ------------
+
+    function checkHomeExit() {
+
+        const playerX = character.offsetLeft;
+        const playerY = character.offsetTop;
+
+        // player walks through left gap
+        if (
+            playerX <= 5 &&
+            playerY > 420 &&
+            playerY < 600
+        ) {
+            goToHome();
+        }
+    }
+
+    function goToHome() {
+
+        const fadeScreen = document.querySelector("#fade-screen");
+
+        fadeScreen.classList.add("active");
+
+        setTimeout(function () {
+
+            window.location.href =
+                "../home/home.html?from=sled";
+
+        }, 800);
+    }
+
+    // for gort if u want to test immeadaltiy 
+    // startSledLevel ();
+
+    //Automatically begin the conversation when entering the sled area
+    openDialogue(arrivalDialogue);

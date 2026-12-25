@@ -6,10 +6,13 @@ const gameWorld = document.querySelector("#game-world");
 
 const cameraTarget = character; //The camera target will look for the regular "character" or the "running character"
 
+//Player personality attributes
+let nice = Number(sessionStorage.getItem("nice")) || 0;
+let oneMore = Number(sessionStorage.getItem("oneMore")) || 0;
+let naughty = Number(sessionStorage.getItem("naughty")) || 0;
+
 var sledScore = 0;
 var gingerBreadScore = 0;
-
-// --- MOVEMENT
 
 let currentFrame = 0; //Initial frame
 let currentDirection = 0; //Initial direction
@@ -62,3 +65,29 @@ function updateCamera() {
         `translate(${cameraLeft}px, ${cameraTop}px) scale(${zoom})`;
 }
 
+//Increase the trait for personality later
+function increaseAttribute(attribute) {
+
+    switch (attribute) {
+
+        case "nice":
+
+            nice++;
+            sessionStorage.setItem("nice", nice);
+            break;
+
+        case "oneMore":
+
+            oneMore++;
+            sessionStorage.setItem("oneMore", oneMore);
+            break;
+
+        case "naughty":
+
+            naughty++;
+            sessionStorage.setItem("naughty", naughty);
+            break;
+
+    }
+
+}

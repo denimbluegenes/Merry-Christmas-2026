@@ -77,6 +77,9 @@ const arrivalDialogue = [
         choices: [
             {
                 text: "Of course! That sounds like so much fun!",
+
+                attribute: "nice",
+
                 response: [
                     {
                         name: "Tony",
@@ -86,10 +89,37 @@ const arrivalDialogue = [
             },
             {
                 text: "With you two lovebirds? I guess I can tag along…",
+
+                attribute: "oneMore",
+
                 response: [
                     {
                         name: "Erilyn",
                         text: "Of course come along!"
+                    }
+                ]
+            },
+            {
+                text: "Hmm… only if I get a kiss from one of you.",
+
+                attribute: "naughty",
+                
+                response: [
+                    {
+                        name: "Erilyn",
+                        text: "…You’ve been here for five seconds."
+                    },
+                    {
+                        name: "Player",
+                        text: "So is that a yes?"
+                    },
+                    {
+                        name: "Erilyn",
+                        text: "JUST COME ON."
+                    },
+                    {
+                        name: "GOD.",
+                        text: "Erilyn slides off"
                     }
                 ]
             }
@@ -215,6 +245,9 @@ function chooseDialogue(index) {
     const choice = choices[index];
 
     if (!choice) return;
+
+    //Increase the players chosen personality score
+    increaseAttribute(choice.attribute);
 
     //Insert the chosen response immediately after the current line
     dialogueLines.splice(

@@ -11,6 +11,11 @@ function startTitleMusic() {
 
 startTitleMusic();
 
+//Removes all attribute points to reset
+sessionStorage.removeItem("nice");
+sessionStorage.removeItem("oneMore");
+sessionStorage.removeItem("naughty");
+
 const bellButton = document.querySelector("#bell-button");
 const titleBell = document.querySelector("#title-bell");
 const bellSound = new Audio("../assets/sounds/jingle-bell.mp3");

@@ -458,6 +458,9 @@ snowmanDone.addEventListener("click", function () {
 
     isCustomizingSnowman = false;
 
+    //Displays the final personality result
+    showAttributePopup();
+
     hasCustomizedSnowman = true;
 
     //Resets movement keys

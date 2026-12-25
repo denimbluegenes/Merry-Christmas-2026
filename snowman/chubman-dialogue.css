@@ -1,0 +1,136 @@
+/*Chubman stands near the player's entrance*/
+#chubman {
+    position: absolute;
+    left: 340px;
+    top: 535px;
+    width: 64px;
+    height: 64px;
+    overflow: hidden;
+    z-index: 2;
+}
+
+/*First frame in the left-facing row*/
+#chubman .chubman-sprite {
+    position: absolute;
+    width: 256px;
+    height: 256px;
+    left: 0;
+    top: -64px;
+    image-rendering: pixelated;
+}
+
+/*Only affects the chatbox during Chubman's conversation*/
+#dialogue-box.chubman-dialogue {
+    position: absolute;
+    left: 50%;
+    bottom: 2%;
+    transform: translateX(-50%);
+    width: min(96%, 178vh);
+    aspect-ratio: 1915 / 516;
+    height: auto;
+    padding: 0;
+    background: transparent url("../assets/chatbox.png") center / 100% 100% no-repeat;
+    image-rendering: pixelated;
+    font-family: "Silkscreen", monospace;
+    color: white;
+    z-index: 1100;
+    outline: none;
+}
+
+#dialogue-box.chubman-dialogue[hidden],
+#dialogue-box.chubman-dialogue #dialogue-text[hidden],
+#chubman-choices[hidden] {
+    display: none;
+}
+
+/*Speaker name inside the top-left tab*/
+#dialogue-box.chubman-dialogue #dialogue-name {
+    position: absolute;
+    left: 3%;
+    top: 14%;
+    transform: translateY(-50%);
+    max-width: 25%;
+    margin: 0;
+    color: #293f4b;
+    font-size: clamp(16px, 2vw, 32px);
+}
+
+/*Main dialogue text*/
+#dialogue-box.chubman-dialogue #dialogue-text {
+    position: absolute;
+    left: 3%;
+    right: 3%;
+    top: 34%;
+    bottom: 23%;
+    overflow-y: auto;
+    margin: 0;
+    font-size: clamp(16px, 1.8vw, 28px);
+    line-height: 1.6;
+}
+
+#dialogue-box.chubman-dialogue #dialogue-continue {
+    position: absolute;
+    bottom: 12%;
+    right: 5%;
+    font-size: clamp(10px, 1.2vw, 16px);
+}
+
+/*Choice buttons sit in the main text area*/
+#chubman-choices {
+    position: absolute;
+    left: 3%;
+    right: 3%;
+    top: 32%;
+    bottom: 23%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(6px, 1.5vw, 20px);
+    overflow: auto;
+    padding: 4px;
+}
+
+/*Individual responses use the snowman-ui image*/
+.chubman-choice {
+    height: 100%;
+    max-height: 144px;
+    width: auto;
+    max-width: 46%;
+    aspect-ratio: 448 / 294;
+    flex-shrink: 0;
+    border: 0;
+    padding: 8px 12px;
+    background: transparent url("../assets/snowman-ui.png") center / 100% 100% no-repeat;
+    image-rendering: pixelated;
+    color: #293f4b;
+    font-family: inherit;
+    font-size: clamp(10px, 1vw, 16px);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.chubman-choice:hover,
+.chubman-choice:focus-visible {
+    filter: brightness(1.12);
+    outline: 3px solid #293f4b;
+    outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+    #dialogue-box.chubman-dialogue {
+        width: 98%;
+        min-height: 155px;
+    }
+
+    #dialogue-box.chubman-dialogue #dialogue-name,
+    #dialogue-box.chubman-dialogue #dialogue-text {
+        font-size: 14px;
+    }
+
+    .chubman-choice {
+        font-size: 10px;
+        padding: 6px;
+    }
+}

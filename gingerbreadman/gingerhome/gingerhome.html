@@ -5,6 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../shared/shared.css">
     <link rel="stylesheet" href="gingerhome.css">
 
@@ -33,11 +36,34 @@
             <div id="trees-right-top" class="border-trees"></div>
             <div id="trees-right-bottom" class="border-trees"></div>
 
+            <!--House and Mrs. Chubman-->
+            <img id="ginger-house" src="../../assets/HOUSE.png" alt="House">
+            <img id="mrs-chubman" src="../../assets/mrs.chubman.png" alt="Mrs. Chubman">
+
             <!-- Character -->
             <div id="character">
                 <img class="character-sprite" src="../../assets/character.png" alt="Player character">
             </div>
 
+        </div>
+
+        <!--Interaction prompt outside the game world-->
+        <div id="interaction-prompt" hidden>Press E to talk</div>
+
+        <!--Dialogue stays fixed to the screen instead of following the camera-->
+        <div id="arrival-dialogue" role="dialog" aria-modal="true"
+             aria-labelledby="dialogue-name" aria-describedby="dialogue-text"
+             tabindex="-1" hidden>
+            <div id="dialogue-box">
+                <h2 id="dialogue-name"></h2>
+                <p id="dialogue-text" aria-live="polite"></p>
+
+                <!--Player responses occupy the main dialogue area-->
+                <div id="dialogue-choices" role="group"
+                     aria-label="Choose a response" hidden></div>
+
+                <span id="dialogue-continue">SPACE to continue</span>
+            </div>
         </div>
 
     </div>

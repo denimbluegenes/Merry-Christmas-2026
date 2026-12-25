@@ -8,6 +8,11 @@ zoomAmount = 2.0;
 character.style.left = characterX + "px";
 character.style.top = characterY + "px";
 
+const dialogueChoices = document.querySelector("#chubman-choices");
+const dialogueContinue = document.querySelector("#dialogue-continue");
+
+let isChoosingDialogue = false;
+
 //Character movement speed
 const moveSpeed = 3;
 
@@ -112,13 +117,39 @@ document.addEventListener("keydown", function (event) {
 
     const key = event.key.toLowerCase();
 
-    //Closes dialogue with Space
-    if (isDialogueOpen && event.code === "Space") {
+    //Controls dialogue and response choices
+    if (isDialogueOpen) {
 
-        event.preventDefault();
+        //Prevents movement during dialogue
+        if (key in keys) event.preventDefault();
 
-        if (!event.repeat) {
-            nextDialogue();
+        //Selects dialogue options using number keys
+        if (isChoosingDialogue && /^[1-9]$/.test(key)) {
+
+            event.preventDefault();
+
+            if (!event.repeat) {
+
+                chooseDialogue(Number(key) - 1);
+
+            }
+
+        } else if (event.code === "Space") {
+
+            //Allows Space to activate a focused choice button
+            if (
+                isChoosingDialogue &&
+                event.target?.closest?.(".chubman-choice")
+            ) return;
+
+            event.preventDefault();
+
+            if (!event.repeat && !isChoosingDialogue) {
+
+                nextDialogue();
+
+            }
+
         }
 
         return;
@@ -130,7 +161,12 @@ document.addEventListener("keydown", function (event) {
 
         event.preventDefault();
 
-        if (isPopupOpen || isDialogueOpen || isCustomizingSnowman) return;
+        //Prevents movement during popups or customization
+        if (
+            isPopupOpen ||
+            isDialogueOpen ||
+            isCustomizingSnowman
+        ) return;
 
         keys[key] = true;
 
@@ -300,10 +336,7 @@ function checkFillerOneInteraction() {
         verticalOverlap
     );
 
-    //Resets interaction when the player walks away
     if (!isTouching && !isCloseLeft) {
-
-        fillerOneTriggered = false;
 
         return;
 
@@ -314,15 +347,12 @@ function checkFillerOneInteraction() {
 
     fillerOneTriggered = true;
 
+
+    //Dialogue option
     openDialogue([
 
         {
-            name: "GOD",
-            text: "The player finds Tony and Erilyn beside a giant pile of snow"
-        },
-
-        {
-            name: "Tony:",
+            name: "Tony",
             text: "There you are! Where have you been?"
         },
 
@@ -332,18 +362,71 @@ function checkFillerOneInteraction() {
         },
 
         {
-            name: "GOD",
-            text: "The player walks toward them."
+            name: "GOD.",
+            text: "The player walks towards them."
         },
 
         {
             name: "Tony",
             text: "We're trying to build the biggest snowman ever, but we need your help."
         },
+
+        {
+            name: "Erilyn",
+            text: "I found a bunch of stuff you can decorate it with. You pick everything, Tony will put it on, and I’ll keep packing the snow.",
+
+            choices: [
+
+                {
+                    text: "Aww, okay! Let’s make him cute.",
+
+                    attribute: "nice",
+
+                    response: [
+                        {
+                            name: "Erilyn",
+                            text: "Thank you! We really appreciate it."
+                        }
+                    ]
+                },
+
+                {
+                    text: "So basically, I get to boss Tony around?",
+
+                    attribute: "oneMore",
+
+                    response: [
+                        {
+                            name: "Tony",
+                            text: "Who's bossing who around?!!"
+                        }
+                    ]
+                },
+
+                {
+                    text: "Tony does whatever I tell him to? I like this game already.",
+
+                    attribute: "naughty",
+
+                    response: [
+                        {
+                            name: "Tony",
+                            text: "…We’re still talking about the snowman, right?"
+                        },
+                        {
+                            name: "Erilyn",
+                            text: "Don’t ask questions you don’t want the answer to."
+                        }
+                    ]
+                }
+
+            ]
+        },
+
         {
             name: "Erilyn",
             text: "I found a bunch of stuff you can decorate it with. You pick everything, Tony will put it on, and I'll keep packing the snow."
-        },
+        }
 
     ]);
 
@@ -380,14 +463,104 @@ function showDialogueLine() {
 
     const line = dialogueLines[dialogueIndex];
 
-    //Gets the dialogue name, and the text
+    isChoosingDialogue = false;
+
+    //Gets the dialogue name and text
     dialogueName.textContent = line.name;
     dialogueText.textContent = line.text;
+
+    dialogueText.hidden = false;
+
+    //Hides response options
+    dialogueChoices.replaceChildren();
+    dialogueChoices.hidden = true;
+
+    dialogueContinue.textContent = "SPACE to continue";
+
+}
+
+//Dialogue choice
+function showDialogueChoices() {
+
+    const choices = dialogueLines[dialogueIndex].choices;
+
+    isChoosingDialogue = true;
+
+    dialogueName.textContent = "You";
+
+    dialogueText.hidden = true;
+
+    dialogueChoices.replaceChildren();
+    dialogueChoices.hidden = false;
+
+    dialogueContinue.textContent = "Choose a response";
+
+    choices.forEach(function (choice, index) {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+
+        button.classList.add("chubman-choice");
+
+        button.textContent = (index + 1) + ". " + choice.text;
+
+        button.addEventListener("click", function () {
+
+            chooseDialogue(index);
+
+        });
+
+        dialogueChoices.appendChild(button);
+
+    });
+
+}
+
+//Player dialogue choices
+function chooseDialogue(index) {
+
+    if (!isDialogueOpen || !isChoosingDialogue) return;
+
+    const line = dialogueLines[dialogueIndex];
+
+    const choice = line.choices[index];
+
+    if (!choice) return;
+
+    //Awards the player's selected attribute
+    increaseAttribute(choice.attribute);
+
+    //Adds the NPC's response to the conversation
+    dialogueLines.splice(
+
+        dialogueIndex + 1,
+        0,
+        ...(choice.response || [])
+
+    );
+
+    dialogueIndex++;
+
+    showDialogueLine();
 
 }
 
 //Moves to the next line of the dialogue array
 function nextDialogue() {
+
+    if (!isDialogueOpen || isChoosingDialogue) return;
+
+    const line = dialogueLines[dialogueIndex];
+
+    //Checks whether the current dialogue contains choices
+    if (line.choices && line.choices.length > 0) {
+
+        showDialogueChoices();
+
+        return;
+
+    }
 
     dialogueIndex++;
 
@@ -399,13 +572,6 @@ function nextDialogue() {
 
         closeDialogue();
 
-        //Opens snowman customization
-        if (!hasCustomizedSnowman) {
-
-            openSnowmanCustomization();
-
-        }
-
     }
 
 }
@@ -415,7 +581,14 @@ function closeDialogue() {
 
     dialogueBox.hidden = true;
 
+    dialogueChoices.hidden = true;
+    dialogueChoices.replaceChildren();
+
     isDialogueOpen = false;
+    isChoosingDialogue = false;
+
+    //Opens snowman customization
+    openSnowmanCustomization();
 
 }
 

@@ -78,3 +78,185 @@
 
     background-repeat: repeat-y;
 }
+
+/*House is centered on the 1920 x 1080 map*/
+#ginger-house {
+    position: absolute;
+    left: 850px;
+    top: 414px;
+    width: 220px;
+    height: 251px;
+    image-rendering: pixelated;
+    z-index: 2;
+}
+
+/*Mrs. Chubman stands in front of the house*/
+#mrs-chubman {
+    position: absolute;
+    left: 943px;
+    top: 698px;
+    width: 34px;
+    height: 46px;
+    image-rendering: pixelated;
+    z-index: 2;
+}
+
+/*Interaction prompt remains on screen when the camera moves*/
+#interaction-prompt {
+    position: absolute;
+    bottom: 6%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    padding: 10px 16px;
+    background: #293f4b;
+    color: white;
+    font-family: "Silkscreen", monospace;
+    font-size: clamp(14px, 1.5vw, 22px);
+    pointer-events: none;
+}
+
+#interaction-prompt[hidden] {
+    display: none;
+}
+
+#interaction-prompt {
+    display: none;
+}
+
+/*Dialogue uses the same layout and art as the sled level*/
+#arrival-dialogue {
+    position: absolute;
+    inset: 0;
+    z-index: 1100;
+    font-family: "Silkscreen", monospace;
+    outline: none;
+}
+
+#arrival-dialogue[hidden],
+#dialogue-text[hidden],
+#dialogue-choices[hidden] {
+    display: none;
+}
+
+/*
+ * Chatbox layout uses the original image ratio.
+ */
+#dialogue-box {
+    position: absolute;
+    left: 50%;
+    bottom: 2%;
+    transform: translateX(-50%);
+    width: min(96%, 178vh);
+    aspect-ratio: 1915 / 516;
+    background-image: url("../../assets/chatbox.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+    color: white;
+}
+
+/*Speaker name in the top-left name tab*/
+#dialogue-name {
+    position: absolute;
+    left: 3%;
+    top: 14%;
+    transform: translateY(-50%);
+    max-width: 25%;
+    margin: 0;
+    color: #293f4b;
+    font-size: clamp(16px, 2vw, 32px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/*Main text uses the snowman dialogue text sizing*/
+#dialogue-text {
+    position: absolute;
+    left: 3%;
+    right: 3%;
+    top: 34%;
+    bottom: 23%;
+    overflow-y: auto;
+    font-size: clamp(16px, 1.8vw, 28px);
+    line-height: 1.6;
+    margin: 0;
+}
+
+#dialogue-continue {
+    position: absolute;
+    bottom: 12%;
+    right: 5%;
+    font-size: 16px;
+}
+
+/*The choices use the same main area as the dialogue text*/
+#dialogue-choices {
+    position: absolute;
+    left: 3%;
+    right: 3%;
+    top: 32%;
+    bottom: 23%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: flex-start;
+    justify-content: center;
+    gap: clamp(6px, 1.5vw, 20px);
+    overflow: auto;
+    padding: 4px;
+}
+
+/*Each response is its own snowman-ui panel*/
+.dialogue-choice {
+    height: 100%;
+    max-height: 144px;
+    width: auto;
+    max-width: 46%;
+    aspect-ratio: 448 / 294;
+    flex-shrink: 0;
+    padding: 8px 12px;
+    border: 0;
+    background: transparent url("../../assets/snowman-ui.png") center / 100% 100% no-repeat;
+    image-rendering: pixelated;
+    font-family: inherit;
+    font-size: clamp(10px, 1vw, 16px);
+    line-height: 1.3;
+    color: #293f4b;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.dialogue-choice:hover,
+.dialogue-choice:focus-visible {
+    filter: brightness(1.12);
+    outline: 3px solid #293f4b;
+    outline-offset: 2px;
+}
+
+/*Keep essential text readable on narrower displays*/
+@media (max-width: 600px) {
+    #dialogue-box {
+        width: 98%;
+        min-height: 155px;
+    }
+
+    #dialogue-name {
+        font-size: 14px;
+    }
+
+    #dialogue-text {
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    #dialogue-continue {
+        font-size: 10px;
+    }
+
+    .dialogue-choice {
+        padding: 8px;
+        font-size: 12px;
+    }
+}

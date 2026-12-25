@@ -1,0 +1,84 @@
+/*Attribute result overlay stays fixed to the screen*/
+#attribute-popup {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.35);
+    z-index: 2000;
+    font-family: "Silkscreen", monospace;
+}
+
+#attribute-popup[hidden] {
+    display: none;
+}
+
+/*Uses the original snowman UI panel proportions*/
+#attribute-panel {
+    box-sizing: border-box;
+    width: min(448px, 90vw, 140vh);
+    aspect-ratio: 448 / 294;
+    padding: clamp(18px, 4vw, 32px);
+    background: url("../assets/snowman-ui.png") center / 100% 100% no-repeat;
+    image-rendering: pixelated;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    color: #293f4b;
+    text-align: center;
+    overflow: hidden;
+}
+
+/*Highest attribute*/
+#attribute-title {
+    margin: 0;
+    font-size: clamp(18px, 3vw, 28px);
+    line-height: 1.2;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    flex-shrink: 0;
+}
+
+/*Custom attribute description*/
+#attribute-description {
+    margin: 0;
+    font-size: clamp(12px, 1.8vw, 16px);
+    line-height: 1.5;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    width: 100%;
+}
+
+/*For the multi line string*/
+#attribute-description {
+    white-space: pre-line;
+}
+
+#dialogue-text {
+    white-space: pre-line;
+}
+
+/*Closes the attribute popup*/
+#attribute-continue {
+    font-family: inherit;
+    font-size: clamp(10px, 1.4vw, 13px);
+    color: #293f4b;
+    background: transparent;
+    border: 0;
+    padding: 4px 8px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+#attribute-continue:hover,
+#attribute-continue:focus-visible {
+    text-decoration: underline;
+    outline: 2px solid #293f4b;
+    outline-offset: 2px;
+}

@@ -9,6 +9,8 @@
     <link rel="stylesheet" href="snowman.css">
 
     <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="chubman-dialogue.css">
+    <link rel="stylesheet" href="attribute-popup.css">
 
     <title>Snowman Home</title>
 </head>
@@ -16,6 +18,23 @@
 <body>
 
     <div id="game-container">
+
+        <!--Personality pop up-->
+        <div id="attribute-popup" hidden>
+
+            <div id="attribute-panel">
+
+                <h2 id="attribute-title"></h2>
+
+                <p id="attribute-description"></p>
+
+                <button id="attribute-continue" type="button">
+                    SPACE TO CONTINUE
+                </button>
+
+            </div>
+
+        </div>
 
         <!--Fade container-->
         <div id="fade-screen"></div>
@@ -30,6 +49,11 @@
                 <!--Canvas to show the customized snowman after customized-->
                 <canvas id="snowman-map-canvas" width="1920" height="1080" hidden></canvas>
 
+            </div>
+
+            <!--Chubman-->
+            <div id="chubman">
+                <img class="chubman-sprite" src="../assets/chubman.png" alt="Chubman">
             </div>
 
             <!--Tony-->
@@ -63,6 +87,9 @@
             <p id="dialogue-text">
                 Hello! Welcome to the snowman village.
             </p>
+
+            <!--Chubman dialogue-->
+            <div id="chubman-choices" hidden></div>
 
             <span id="dialogue-continue">
                 SPACE to continue
@@ -113,6 +140,8 @@
     <script src="../shared/shared.js"></script>
     <script src="snowman-customization.js"></script> <!--For snowman customization minigame-->
     <script src="snowman.js"></script>
+    <script src="chubman-dialogue.js"></script> <!--Added chubman dialogue-->
+    <script src="attribute-popup.js"></script> <!--Personality pop up-->
 
 </body>
 
